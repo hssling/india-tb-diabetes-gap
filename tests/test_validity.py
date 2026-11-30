@@ -83,3 +83,8 @@ def test_wild_cluster_p_detects_slope():
     assert fe.wild_cluster_p(y, X, 1, g, n_boot=199, direction="greater") < 0.05
     assert fe.wild_cluster_p(y, X, 1, g, n_boot=199, direction="less") > 0.5
     assert not math.isnan(fe.ols_cluster(y, X, g)[1][1])
+
+
+def test_p1_tests_against_one():
+    r = validity.p1(_panel(lambda u, k: 100 + 10 * u), n_boot=0)
+    assert r["null"] == 1.0 and r["p_one_sided"] < 0.01

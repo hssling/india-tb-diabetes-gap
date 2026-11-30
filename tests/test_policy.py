@@ -12,9 +12,11 @@ def test_paf():
 def test_flags_each_unit_once():
     rows = [{"unit": "A", "C1": 0.95, "p_below_half": 0.99, "C3": 0.9},
             {"unit": "B", "C1": 0.80, "p_below_half": 0.10, "C3": 0.5},
-            {"unit": "C", "C1": 0.95, "p_below_half": 0.20, "C3": 0.85}]
+            {"unit": "C", "C1": 0.95, "p_below_half": 0.20, "C3": 0.85},
+            {"unit": "D", "C1": 0.95, "p_below_half": 0.90, "C3": 0.85}]
     out = policy.action_flags(rows)
-    assert [r["unit"] for r in out] == ["A", "B", "C"]
+    assert [r["unit"] for r in out] == ["A", "B", "C", "D"]
+    assert out[3]["flags"] == "on_track"
     assert out[0]["flags"] == "verify_screening"
     assert out[1]["flags"] == "extend_screening;link_to_care"
     assert out[2]["flags"] == "on_track"
