@@ -1,0 +1,331 @@
+unit,year,measure,value,source_file,pdf_page,table_id,flag
+Andaman and Nicobar Islands,2018,hiv_known,360,data_raw/india_tb_report/India-TB-Report-2019.pdf,169,Annexure 1.2,
+Andaman and Nicobar Islands,2018,hiv_positive,2,data_raw/india_tb_report/India-TB-Report-2019.pdf,169,Annexure 1.2,source_nacp
+Andhra Pradesh,2018,hiv_known,82175,data_raw/india_tb_report/India-TB-Report-2019.pdf,169,Annexure 1.2,
+Andhra Pradesh,2018,hiv_positive,6924,data_raw/india_tb_report/India-TB-Report-2019.pdf,169,Annexure 1.2,source_nacp
+Arunachal Pradesh,2018,hiv_known,2502,data_raw/india_tb_report/India-TB-Report-2019.pdf,169,Annexure 1.2,
+Arunachal Pradesh,2018,hiv_positive,3,data_raw/india_tb_report/India-TB-Report-2019.pdf,169,Annexure 1.2,source_nacp
+Assam,2018,hiv_known,16462,data_raw/india_tb_report/India-TB-Report-2019.pdf,169,Annexure 1.2,
+Assam,2018,hiv_positive,278,data_raw/india_tb_report/India-TB-Report-2019.pdf,169,Annexure 1.2,source_nacp
+Bihar,2018,hiv_known,59455,data_raw/india_tb_report/India-TB-Report-2019.pdf,169,Annexure 1.2,
+Bihar,2018,hiv_positive,1498,data_raw/india_tb_report/India-TB-Report-2019.pdf,169,Annexure 1.2,source_nacp
+Chandigarh,2018,hiv_known,3594,data_raw/india_tb_report/India-TB-Report-2019.pdf,169,Annexure 1.2,
+Chandigarh,2018,hiv_positive,328,data_raw/india_tb_report/India-TB-Report-2019.pdf,169,Annexure 1.2,source_nacp
+Chhattisgarh,2018,hiv_known,30244,data_raw/india_tb_report/India-TB-Report-2019.pdf,169,Annexure 1.2,
+Chhattisgarh,2018,hiv_positive,476,data_raw/india_tb_report/India-TB-Report-2019.pdf,169,Annexure 1.2,source_nacp
+Delhi,2018,hiv_known,33097,data_raw/india_tb_report/India-TB-Report-2019.pdf,169,Annexure 1.2,
+Delhi,2018,hiv_positive,1701,data_raw/india_tb_report/India-TB-Report-2019.pdf,169,Annexure 1.2,source_nacp
+Goa,2018,hiv_known,1529,data_raw/india_tb_report/India-TB-Report-2019.pdf,169,Annexure 1.2,
+Goa,2018,hiv_positive,91,data_raw/india_tb_report/India-TB-Report-2019.pdf,169,Annexure 1.2,source_nacp
+Gujarat,2018,hiv_known,120631,data_raw/india_tb_report/India-TB-Report-2019.pdf,169,Annexure 1.2,merged:Gujarat+Dadra and Nagar Haveli+Daman and Diu
+Gujarat,2018,hiv_positive,3548,data_raw/india_tb_report/India-TB-Report-2019.pdf,169,Annexure 1.2,source_nacp;merged:Gujarat+Dadra and Nagar Haveli+Daman and Diu
+Haryana,2018,hiv_known,42243,data_raw/india_tb_report/India-TB-Report-2019.pdf,169,Annexure 1.2,
+Haryana,2018,hiv_positive,1230,data_raw/india_tb_report/India-TB-Report-2019.pdf,169,Annexure 1.2,source_nacp
+Himachal Pradesh,2018,hiv_known,10399,data_raw/india_tb_report/India-TB-Report-2019.pdf,169,Annexure 1.2,
+Himachal Pradesh,2018,hiv_positive,129,data_raw/india_tb_report/India-TB-Report-2019.pdf,169,Annexure 1.2,source_nacp
+Jammu and Kashmir,2018,hiv_known,5162,data_raw/india_tb_report/India-TB-Report-2019.pdf,169,Annexure 1.2,
+Jammu and Kashmir,2018,hiv_positive,75,data_raw/india_tb_report/India-TB-Report-2019.pdf,169,Annexure 1.2,source_nacp
+Jharkhand,2018,hiv_known,32241,data_raw/india_tb_report/India-TB-Report-2019.pdf,169,Annexure 1.2,
+Jharkhand,2018,hiv_positive,351,data_raw/india_tb_report/India-TB-Report-2019.pdf,169,Annexure 1.2,source_nacp
+Karnataka,2018,hiv_known,57297,data_raw/india_tb_report/India-TB-Report-2019.pdf,169,Annexure 1.2,
+Karnataka,2018,hiv_positive,5910,data_raw/india_tb_report/India-TB-Report-2019.pdf,169,Annexure 1.2,source_nacp
+Kerala,2018,hiv_known,21146,data_raw/india_tb_report/India-TB-Report-2019.pdf,169,Annexure 1.2,merged:Kerala+Lakshadweep
+Kerala,2018,hiv_positive,312,data_raw/india_tb_report/India-TB-Report-2019.pdf,169,Annexure 1.2,source_nacp;merged:Kerala+Lakshadweep
+Madhya Pradesh,2018,hiv_known,123907,data_raw/india_tb_report/India-TB-Report-2019.pdf,170,Annexure 1.2,
+Madhya Pradesh,2018,hiv_positive,1439,data_raw/india_tb_report/India-TB-Report-2019.pdf,170,Annexure 1.2,source_nacp
+Maharashtra,2018,hiv_known,123445,data_raw/india_tb_report/India-TB-Report-2019.pdf,170,Annexure 1.2,
+Maharashtra,2018,hiv_positive,8863,data_raw/india_tb_report/India-TB-Report-2019.pdf,170,Annexure 1.2,source_nacp
+Manipur,2018,hiv_known,2575,data_raw/india_tb_report/India-TB-Report-2019.pdf,170,Annexure 1.2,
+Manipur,2018,hiv_positive,228,data_raw/india_tb_report/India-TB-Report-2019.pdf,170,Annexure 1.2,source_nacp
+Meghalaya,2018,hiv_known,3115,data_raw/india_tb_report/India-TB-Report-2019.pdf,170,Annexure 1.2,
+Meghalaya,2018,hiv_positive,126,data_raw/india_tb_report/India-TB-Report-2019.pdf,170,Annexure 1.2,source_nacp
+Mizoram,2018,hiv_known,2013,data_raw/india_tb_report/India-TB-Report-2019.pdf,170,Annexure 1.2,
+Mizoram,2018,hiv_positive,382,data_raw/india_tb_report/India-TB-Report-2019.pdf,170,Annexure 1.2,source_nacp
+Nagaland,2018,hiv_known,2289,data_raw/india_tb_report/India-TB-Report-2019.pdf,170,Annexure 1.2,
+Nagaland,2018,hiv_positive,357,data_raw/india_tb_report/India-TB-Report-2019.pdf,170,Annexure 1.2,source_nacp
+Odisha,2018,hiv_known,36679,data_raw/india_tb_report/India-TB-Report-2019.pdf,170,Annexure 1.2,
+Odisha,2018,hiv_positive,943,data_raw/india_tb_report/India-TB-Report-2019.pdf,170,Annexure 1.2,source_nacp
+Puducherry,2018,hiv_known,1546,data_raw/india_tb_report/India-TB-Report-2019.pdf,170,Annexure 1.2,
+Puducherry,2018,hiv_positive,29,data_raw/india_tb_report/India-TB-Report-2019.pdf,170,Annexure 1.2,source_nacp
+Punjab,2018,hiv_known,43821,data_raw/india_tb_report/India-TB-Report-2019.pdf,170,Annexure 1.2,
+Punjab,2018,hiv_positive,1111,data_raw/india_tb_report/India-TB-Report-2019.pdf,170,Annexure 1.2,source_nacp
+Rajasthan,2018,hiv_known,115193,data_raw/india_tb_report/India-TB-Report-2019.pdf,170,Annexure 1.2,
+Rajasthan,2018,hiv_positive,1776,data_raw/india_tb_report/India-TB-Report-2019.pdf,170,Annexure 1.2,source_nacp
+Sikkim,2018,hiv_known,1002,data_raw/india_tb_report/India-TB-Report-2019.pdf,170,Annexure 1.2,
+Sikkim,2018,hiv_positive,4,data_raw/india_tb_report/India-TB-Report-2019.pdf,170,Annexure 1.2,source_nacp
+Tamil Nadu,2018,hiv_known,76287,data_raw/india_tb_report/India-TB-Report-2019.pdf,170,Annexure 1.2,
+Tamil Nadu,2018,hiv_positive,4099,data_raw/india_tb_report/India-TB-Report-2019.pdf,170,Annexure 1.2,source_nacp
+Telangana,2018,hiv_known,40779,data_raw/india_tb_report/India-TB-Report-2019.pdf,170,Annexure 1.2,
+Telangana,2018,hiv_positive,2065,data_raw/india_tb_report/India-TB-Report-2019.pdf,170,Annexure 1.2,source_nacp
+Tripura,2018,hiv_known,1237,data_raw/india_tb_report/India-TB-Report-2019.pdf,170,Annexure 1.2,
+Tripura,2018,hiv_positive,40,data_raw/india_tb_report/India-TB-Report-2019.pdf,170,Annexure 1.2,source_nacp
+Uttar Pradesh,2018,hiv_known,257931,data_raw/india_tb_report/India-TB-Report-2019.pdf,170,Annexure 1.2,
+Uttar Pradesh,2018,hiv_positive,3121,data_raw/india_tb_report/India-TB-Report-2019.pdf,170,Annexure 1.2,source_nacp
+Uttarakhand,2018,hiv_known,6742,data_raw/india_tb_report/India-TB-Report-2019.pdf,170,Annexure 1.2,
+Uttarakhand,2018,hiv_positive,166,data_raw/india_tb_report/India-TB-Report-2019.pdf,170,Annexure 1.2,source_nacp
+West Bengal,2018,hiv_known,79743,data_raw/india_tb_report/India-TB-Report-2019.pdf,170,Annexure 1.2,
+West Bengal,2018,hiv_positive,1442,data_raw/india_tb_report/India-TB-Report-2019.pdf,170,Annexure 1.2,source_nacp
+Andaman and Nicobar Islands,2019,hiv_known,483,data_raw/india_tb_report/ITR2020.pdf,211,Annexure 2.1,
+Andaman and Nicobar Islands,2019,hiv_positive,6,data_raw/india_tb_report/ITR2020.pdf,211,Annexure 2.1,source_nacp
+Andhra Pradesh,2019,hiv_known,96442,data_raw/india_tb_report/ITR2020.pdf,211,Annexure 2.1,
+Andhra Pradesh,2019,hiv_positive,6373,data_raw/india_tb_report/ITR2020.pdf,211,Annexure 2.1,source_nacp
+Arunachal Pradesh,2019,hiv_known,2674,data_raw/india_tb_report/ITR2020.pdf,211,Annexure 2.1,
+Arunachal Pradesh,2019,hiv_positive,2,data_raw/india_tb_report/ITR2020.pdf,211,Annexure 2.1,source_nacp
+Assam,2019,hiv_known,34611,data_raw/india_tb_report/ITR2020.pdf,211,Annexure 2.1,
+Assam,2019,hiv_positive,376,data_raw/india_tb_report/ITR2020.pdf,211,Annexure 2.1,source_nacp
+Bihar,2019,hiv_known,85659,data_raw/india_tb_report/ITR2020.pdf,211,Annexure 2.1,
+Bihar,2019,hiv_positive,1987,data_raw/india_tb_report/ITR2020.pdf,211,Annexure 2.1,source_nacp
+Chandigarh,2019,hiv_known,3392,data_raw/india_tb_report/ITR2020.pdf,211,Annexure 2.1,
+Chandigarh,2019,hiv_positive,271,data_raw/india_tb_report/ITR2020.pdf,211,Annexure 2.1,source_nacp
+Chhattisgarh,2019,hiv_known,40269,data_raw/india_tb_report/ITR2020.pdf,211,Annexure 2.1,
+Chhattisgarh,2019,hiv_positive,543,data_raw/india_tb_report/ITR2020.pdf,211,Annexure 2.1,source_nacp
+Delhi,2019,hiv_known,51107,data_raw/india_tb_report/ITR2020.pdf,211,Annexure 2.1,
+Delhi,2019,hiv_positive,1518,data_raw/india_tb_report/ITR2020.pdf,211,Annexure 2.1,source_nacp
+Goa,2019,hiv_known,2153,data_raw/india_tb_report/ITR2020.pdf,211,Annexure 2.1,
+Goa,2019,hiv_positive,74,data_raw/india_tb_report/ITR2020.pdf,211,Annexure 2.1,source_nacp
+Gujarat,2019,hiv_known,139036,data_raw/india_tb_report/ITR2020.pdf,211,Annexure 2.1,merged:Gujarat+Dadra and Nagar Haveli+Daman and Diu
+Gujarat,2019,hiv_positive,3390,data_raw/india_tb_report/ITR2020.pdf,211,Annexure 2.1,source_nacp;merged:Gujarat+Dadra and Nagar Haveli+Daman and Diu
+Haryana,2019,hiv_known,60345,data_raw/india_tb_report/ITR2020.pdf,211,Annexure 2.1,
+Haryana,2019,hiv_positive,664,data_raw/india_tb_report/ITR2020.pdf,211,Annexure 2.1,source_nacp
+Himachal Pradesh,2019,hiv_known,17677,data_raw/india_tb_report/ITR2020.pdf,211,Annexure 2.1,
+Himachal Pradesh,2019,hiv_positive,151,data_raw/india_tb_report/ITR2020.pdf,211,Annexure 2.1,source_nacp
+Jammu and Kashmir,2019,hiv_known,10238,data_raw/india_tb_report/ITR2020.pdf,211,Annexure 2.1,
+Jammu and Kashmir,2019,hiv_positive,28,data_raw/india_tb_report/ITR2020.pdf,211,Annexure 2.1,source_nacp
+Jharkhand,2019,hiv_known,42934,data_raw/india_tb_report/ITR2020.pdf,211,Annexure 2.1,
+Jharkhand,2019,hiv_positive,341,data_raw/india_tb_report/ITR2020.pdf,211,Annexure 2.1,source_nacp
+Karnataka,2019,hiv_known,78805,data_raw/india_tb_report/ITR2020.pdf,211,Annexure 2.1,
+Karnataka,2019,hiv_positive,5549,data_raw/india_tb_report/ITR2020.pdf,211,Annexure 2.1,source_nacp
+Kerala,2019,hiv_known,21953,data_raw/india_tb_report/ITR2020.pdf,211,Annexure 2.1,merged:Kerala+Lakshadweep
+Kerala,2019,hiv_positive,264,data_raw/india_tb_report/ITR2020.pdf,211,Annexure 2.1,source_nacp;merged:Kerala+Lakshadweep
+Madhya Pradesh,2019,hiv_known,142948,data_raw/india_tb_report/ITR2020.pdf,211,Annexure 2.1,
+Madhya Pradesh,2019,hiv_positive,1532,data_raw/india_tb_report/ITR2020.pdf,211,Annexure 2.1,source_nacp
+Maharashtra,2019,hiv_known,196698,data_raw/india_tb_report/ITR2020.pdf,211,Annexure 2.1,
+Maharashtra,2019,hiv_positive,8444,data_raw/india_tb_report/ITR2020.pdf,211,Annexure 2.1,source_nacp
+Manipur,2019,hiv_known,1651,data_raw/india_tb_report/ITR2020.pdf,211,Annexure 2.1,
+Manipur,2019,hiv_positive,123,data_raw/india_tb_report/ITR2020.pdf,211,Annexure 2.1,source_nacp
+Meghalaya,2019,hiv_known,3468,data_raw/india_tb_report/ITR2020.pdf,211,Annexure 2.1,
+Meghalaya,2019,hiv_positive,135,data_raw/india_tb_report/ITR2020.pdf,211,Annexure 2.1,source_nacp
+Mizoram,2019,hiv_known,2575,data_raw/india_tb_report/ITR2020.pdf,211,Annexure 2.1,
+Mizoram,2019,hiv_positive,321,data_raw/india_tb_report/ITR2020.pdf,211,Annexure 2.1,source_nacp
+Nagaland,2019,hiv_known,3849,data_raw/india_tb_report/ITR2020.pdf,211,Annexure 2.1,
+Nagaland,2019,hiv_positive,369,data_raw/india_tb_report/ITR2020.pdf,211,Annexure 2.1,source_nacp
+Odisha,2019,hiv_known,52019,data_raw/india_tb_report/ITR2020.pdf,211,Annexure 2.1,
+Odisha,2019,hiv_positive,715,data_raw/india_tb_report/ITR2020.pdf,211,Annexure 2.1,source_nacp
+Puducherry,2019,hiv_known,1635,data_raw/india_tb_report/ITR2020.pdf,211,Annexure 2.1,
+Puducherry,2019,hiv_positive,30,data_raw/india_tb_report/ITR2020.pdf,211,Annexure 2.1,source_nacp
+Punjab,2019,hiv_known,54875,data_raw/india_tb_report/ITR2020.pdf,211,Annexure 2.1,
+Punjab,2019,hiv_positive,950,data_raw/india_tb_report/ITR2020.pdf,211,Annexure 2.1,source_nacp
+Rajasthan,2019,hiv_known,132531,data_raw/india_tb_report/ITR2020.pdf,211,Annexure 2.1,
+Rajasthan,2019,hiv_positive,1769,data_raw/india_tb_report/ITR2020.pdf,211,Annexure 2.1,source_nacp
+Sikkim,2019,hiv_known,1335,data_raw/india_tb_report/ITR2020.pdf,211,Annexure 2.1,
+Sikkim,2019,hiv_positive,3,data_raw/india_tb_report/ITR2020.pdf,211,Annexure 2.1,source_nacp
+Tamil Nadu,2019,hiv_known,89585,data_raw/india_tb_report/ITR2020.pdf,211,Annexure 2.1,
+Tamil Nadu,2019,hiv_positive,3742,data_raw/india_tb_report/ITR2020.pdf,211,Annexure 2.1,source_nacp
+Telangana,2019,hiv_known,63856,data_raw/india_tb_report/ITR2020.pdf,211,Annexure 2.1,
+Telangana,2019,hiv_positive,2391,data_raw/india_tb_report/ITR2020.pdf,211,Annexure 2.1,source_nacp
+Tripura,2019,hiv_known,2256,data_raw/india_tb_report/ITR2020.pdf,211,Annexure 2.1,
+Tripura,2019,hiv_positive,19,data_raw/india_tb_report/ITR2020.pdf,211,Annexure 2.1,source_nacp
+Uttar Pradesh,2019,hiv_known,383182,data_raw/india_tb_report/ITR2020.pdf,211,Annexure 2.1,
+Uttar Pradesh,2019,hiv_positive,3119,data_raw/india_tb_report/ITR2020.pdf,211,Annexure 2.1,source_nacp
+Uttarakhand,2019,hiv_known,19188,data_raw/india_tb_report/ITR2020.pdf,211,Annexure 2.1,
+Uttarakhand,2019,hiv_positive,254,data_raw/india_tb_report/ITR2020.pdf,211,Annexure 2.1,source_nacp
+West Bengal,2019,hiv_known,96504,data_raw/india_tb_report/ITR2020.pdf,211,Annexure 2.1,
+West Bengal,2019,hiv_positive,1288,data_raw/india_tb_report/ITR2020.pdf,211,Annexure 2.1,source_nacp
+Andaman and Nicobar Islands,2021,hiv_known,489,data_raw/india_tb_report/TBAnnaulReport2022.pdf,94,Annexure 2.1,
+Andaman and Nicobar Islands,2021,hiv_positive,3,data_raw/india_tb_report/TBAnnaulReport2022.pdf,94,Annexure 2.1,source_nacp
+Andhra Pradesh,2021,hiv_known,87419,data_raw/india_tb_report/TBAnnaulReport2022.pdf,94,Annexure 2.1,
+Andhra Pradesh,2021,hiv_positive,4286,data_raw/india_tb_report/TBAnnaulReport2022.pdf,94,Annexure 2.1,source_nacp
+Arunachal Pradesh,2021,hiv_known,2707,data_raw/india_tb_report/TBAnnaulReport2022.pdf,94,Annexure 2.1,
+Arunachal Pradesh,2021,hiv_positive,2,data_raw/india_tb_report/TBAnnaulReport2022.pdf,94,Annexure 2.1,source_nacp
+Assam,2021,hiv_known,33218,data_raw/india_tb_report/TBAnnaulReport2022.pdf,94,Annexure 2.1,
+Assam,2021,hiv_positive,289,data_raw/india_tb_report/TBAnnaulReport2022.pdf,94,Annexure 2.1,source_nacp
+Bihar,2021,hiv_known,119920,data_raw/india_tb_report/TBAnnaulReport2022.pdf,94,Annexure 2.1,
+Bihar,2021,hiv_positive,1429,data_raw/india_tb_report/TBAnnaulReport2022.pdf,94,Annexure 2.1,source_nacp
+Chandigarh,2021,hiv_known,3118,data_raw/india_tb_report/TBAnnaulReport2022.pdf,94,Annexure 2.1,
+Chandigarh,2021,hiv_positive,209,data_raw/india_tb_report/TBAnnaulReport2022.pdf,94,Annexure 2.1,source_nacp
+Chhattisgarh,2021,hiv_known,31246,data_raw/india_tb_report/TBAnnaulReport2022.pdf,94,Annexure 2.1,
+Chhattisgarh,2021,hiv_positive,390,data_raw/india_tb_report/TBAnnaulReport2022.pdf,94,Annexure 2.1,source_nacp
+Delhi,2021,hiv_known,69368,data_raw/india_tb_report/TBAnnaulReport2022.pdf,94,Annexure 2.1,
+Delhi,2021,hiv_positive,1080,data_raw/india_tb_report/TBAnnaulReport2022.pdf,94,Annexure 2.1,source_nacp
+Goa,2021,hiv_known,1873,data_raw/india_tb_report/TBAnnaulReport2022.pdf,94,Annexure 2.1,
+Goa,2021,hiv_positive,62,data_raw/india_tb_report/TBAnnaulReport2022.pdf,94,Annexure 2.1,source_nacp
+Gujarat,2021,hiv_known,139030,data_raw/india_tb_report/TBAnnaulReport2022.pdf,94,Annexure 2.1,merged:Gujarat+Dadra and Nagar Haveli and Daman and Diu
+Gujarat,2021,hiv_positive,2834,data_raw/india_tb_report/TBAnnaulReport2022.pdf,94,Annexure 2.1,source_nacp;member_missing:Dadra and Nagar Haveli and Daman and Diu;merged:Gujarat+Dadra and Nagar Haveli and Daman and Diu
+Haryana,2021,hiv_known,68242,data_raw/india_tb_report/TBAnnaulReport2022.pdf,94,Annexure 2.1,
+Haryana,2021,hiv_positive,447,data_raw/india_tb_report/TBAnnaulReport2022.pdf,94,Annexure 2.1,source_nacp
+Himachal Pradesh,2021,hiv_known,14659,data_raw/india_tb_report/TBAnnaulReport2022.pdf,94,Annexure 2.1,
+Himachal Pradesh,2021,hiv_positive,87,data_raw/india_tb_report/TBAnnaulReport2022.pdf,94,Annexure 2.1,source_nacp
+Jammu and Kashmir,2021,hiv_known,10434,data_raw/india_tb_report/TBAnnaulReport2022.pdf,94,Annexure 2.1,merged:Jammu and Kashmir+Ladakh
+Jammu and Kashmir,2021,hiv_positive,42,data_raw/india_tb_report/TBAnnaulReport2022.pdf,94,Annexure 2.1,source_nacp;member_missing:Ladakh;merged:Jammu and Kashmir+Ladakh
+Jharkhand,2021,hiv_known,47087,data_raw/india_tb_report/TBAnnaulReport2022.pdf,94,Annexure 2.1,
+Jharkhand,2021,hiv_positive,347,data_raw/india_tb_report/TBAnnaulReport2022.pdf,94,Annexure 2.1,source_nacp
+Karnataka,2021,hiv_known,69443,data_raw/india_tb_report/TBAnnaulReport2022.pdf,94,Annexure 2.1,
+Karnataka,2021,hiv_positive,3848,data_raw/india_tb_report/TBAnnaulReport2022.pdf,94,Annexure 2.1,source_nacp
+Kerala,2021,hiv_known,20539,data_raw/india_tb_report/TBAnnaulReport2022.pdf,94,Annexure 2.1,merged:Kerala+Lakshadweep
+Kerala,2021,hiv_positive,215,data_raw/india_tb_report/TBAnnaulReport2022.pdf,94,Annexure 2.1,source_nacp;member_missing:Lakshadweep;merged:Kerala+Lakshadweep
+Madhya Pradesh,2021,hiv_known,159700,data_raw/india_tb_report/TBAnnaulReport2022.pdf,94,Annexure 2.1,
+Madhya Pradesh,2021,hiv_positive,1397,data_raw/india_tb_report/TBAnnaulReport2022.pdf,94,Annexure 2.1,source_nacp
+Maharashtra,2021,hiv_known,190096,data_raw/india_tb_report/TBAnnaulReport2022.pdf,94,Annexure 2.1,
+Maharashtra,2021,hiv_positive,5808,data_raw/india_tb_report/TBAnnaulReport2022.pdf,94,Annexure 2.1,source_nacp
+Manipur,2021,hiv_known,1596,data_raw/india_tb_report/TBAnnaulReport2022.pdf,94,Annexure 2.1,
+Manipur,2021,hiv_positive,117,data_raw/india_tb_report/TBAnnaulReport2022.pdf,94,Annexure 2.1,source_nacp
+Meghalaya,2021,hiv_known,3562,data_raw/india_tb_report/TBAnnaulReport2022.pdf,94,Annexure 2.1,
+Meghalaya,2021,hiv_positive,110,data_raw/india_tb_report/TBAnnaulReport2022.pdf,94,Annexure 2.1,source_nacp
+Mizoram,2021,hiv_known,1771,data_raw/india_tb_report/TBAnnaulReport2022.pdf,94,Annexure 2.1,
+Mizoram,2021,hiv_positive,259,data_raw/india_tb_report/TBAnnaulReport2022.pdf,94,Annexure 2.1,source_nacp
+Nagaland,2021,hiv_known,3381,data_raw/india_tb_report/TBAnnaulReport2022.pdf,94,Annexure 2.1,
+Nagaland,2021,hiv_positive,279,data_raw/india_tb_report/TBAnnaulReport2022.pdf,94,Annexure 2.1,source_nacp
+Odisha,2021,hiv_known,51794,data_raw/india_tb_report/TBAnnaulReport2022.pdf,94,Annexure 2.1,
+Odisha,2021,hiv_positive,545,data_raw/india_tb_report/TBAnnaulReport2022.pdf,94,Annexure 2.1,source_nacp
+Puducherry,2021,hiv_known,1389,data_raw/india_tb_report/TBAnnaulReport2022.pdf,94,Annexure 2.1,
+Puducherry,2021,hiv_positive,31,data_raw/india_tb_report/TBAnnaulReport2022.pdf,94,Annexure 2.1,source_nacp
+Punjab,2021,hiv_known,48809,data_raw/india_tb_report/TBAnnaulReport2022.pdf,94,Annexure 2.1,
+Punjab,2021,hiv_positive,1034,data_raw/india_tb_report/TBAnnaulReport2022.pdf,94,Annexure 2.1,source_nacp
+Rajasthan,2021,hiv_known,143299,data_raw/india_tb_report/TBAnnaulReport2022.pdf,94,Annexure 2.1,
+Rajasthan,2021,hiv_positive,1404,data_raw/india_tb_report/TBAnnaulReport2022.pdf,94,Annexure 2.1,source_nacp
+Sikkim,2021,hiv_known,1385,data_raw/india_tb_report/TBAnnaulReport2022.pdf,94,Annexure 2.1,
+Sikkim,2021,hiv_positive,8,data_raw/india_tb_report/TBAnnaulReport2022.pdf,94,Annexure 2.1,source_nacp
+Tamil Nadu,2021,hiv_known,80528,data_raw/india_tb_report/TBAnnaulReport2022.pdf,94,Annexure 2.1,
+Tamil Nadu,2021,hiv_positive,2984,data_raw/india_tb_report/TBAnnaulReport2022.pdf,94,Annexure 2.1,source_nacp
+Telangana,2021,hiv_known,60178,data_raw/india_tb_report/TBAnnaulReport2022.pdf,94,Annexure 2.1,
+Telangana,2021,hiv_positive,1720,data_raw/india_tb_report/TBAnnaulReport2022.pdf,94,Annexure 2.1,source_nacp
+Tripura,2021,hiv_known,2691,data_raw/india_tb_report/TBAnnaulReport2022.pdf,94,Annexure 2.1,
+Tripura,2021,hiv_positive,40,data_raw/india_tb_report/TBAnnaulReport2022.pdf,94,Annexure 2.1,source_nacp
+Uttar Pradesh,2021,hiv_known,441903,data_raw/india_tb_report/TBAnnaulReport2022.pdf,94,Annexure 2.1,
+Uttar Pradesh,2021,hiv_positive,2454,data_raw/india_tb_report/TBAnnaulReport2022.pdf,94,Annexure 2.1,source_nacp
+Uttarakhand,2021,hiv_known,21913,data_raw/india_tb_report/TBAnnaulReport2022.pdf,94,Annexure 2.1,
+Uttarakhand,2021,hiv_positive,121,data_raw/india_tb_report/TBAnnaulReport2022.pdf,94,Annexure 2.1,source_nacp
+West Bengal,2021,hiv_known,88507,data_raw/india_tb_report/TBAnnaulReport2022.pdf,94,Annexure 2.1,
+West Bengal,2021,hiv_positive,997,data_raw/india_tb_report/TBAnnaulReport2022.pdf,94,Annexure 2.1,source_nacp
+Andaman and Nicobar Islands,2022,hiv_known,528,data_raw/india_tb_report/ITR2023.pdf,225,Annexure 2.1,
+Andaman and Nicobar Islands,2022,hiv_positive,5,data_raw/india_tb_report/ITR2023.pdf,226,Annexure 2.2,source_nacp
+Andhra Pradesh,2022,hiv_known,92978,data_raw/india_tb_report/ITR2023.pdf,225,Annexure 2.1,
+Andhra Pradesh,2022,hiv_positive,4288,data_raw/india_tb_report/ITR2023.pdf,226,Annexure 2.2,source_nacp
+Arunachal Pradesh,2022,hiv_known,2794,data_raw/india_tb_report/ITR2023.pdf,225,Annexure 2.1,
+Arunachal Pradesh,2022,hiv_positive,18,data_raw/india_tb_report/ITR2023.pdf,226,Annexure 2.2,source_nacp
+Assam,2022,hiv_known,44257,data_raw/india_tb_report/ITR2023.pdf,225,Annexure 2.1,
+Assam,2022,hiv_positive,345,data_raw/india_tb_report/ITR2023.pdf,226,Annexure 2.2,source_nacp
+Bihar,2022,hiv_known,147453,data_raw/india_tb_report/ITR2023.pdf,225,Annexure 2.1,
+Bihar,2022,hiv_positive,1638,data_raw/india_tb_report/ITR2023.pdf,226,Annexure 2.2,source_nacp
+Chandigarh,2022,hiv_known,3671,data_raw/india_tb_report/ITR2023.pdf,225,Annexure 2.1,
+Chandigarh,2022,hiv_positive,165,data_raw/india_tb_report/ITR2023.pdf,226,Annexure 2.2,source_nacp
+Chhattisgarh,2022,hiv_known,37465,data_raw/india_tb_report/ITR2023.pdf,225,Annexure 2.1,
+Chhattisgarh,2022,hiv_positive,472,data_raw/india_tb_report/ITR2023.pdf,226,Annexure 2.2,source_nacp
+Delhi,2022,hiv_known,75497,data_raw/india_tb_report/ITR2023.pdf,225,Annexure 2.1,
+Delhi,2022,hiv_positive,1474,data_raw/india_tb_report/ITR2023.pdf,226,Annexure 2.2,source_nacp
+Goa,2022,hiv_known,1997,data_raw/india_tb_report/ITR2023.pdf,225,Annexure 2.1,
+Goa,2022,hiv_positive,69,data_raw/india_tb_report/ITR2023.pdf,226,Annexure 2.2,source_nacp
+Gujarat,2022,hiv_known,145922,data_raw/india_tb_report/ITR2023.pdf,225,Annexure 2.1,merged:Gujarat+Dadra and Nagar Haveli and Daman and Diu
+Gujarat,2022,hiv_positive,2721,data_raw/india_tb_report/ITR2023.pdf,226,Annexure 2.2,source_nacp;nacp_row:dadar & nagar haveli
+Haryana,2022,hiv_known,76371,data_raw/india_tb_report/ITR2023.pdf,225,Annexure 2.1,
+Haryana,2022,hiv_positive,546,data_raw/india_tb_report/ITR2023.pdf,226,Annexure 2.2,source_nacp
+Himachal Pradesh,2022,hiv_known,16390,data_raw/india_tb_report/ITR2023.pdf,225,Annexure 2.1,
+Himachal Pradesh,2022,hiv_positive,97,data_raw/india_tb_report/ITR2023.pdf,226,Annexure 2.2,source_nacp
+Jammu and Kashmir,2022,hiv_known,11990,data_raw/india_tb_report/ITR2023.pdf,225,Annexure 2.1,merged:Jammu and Kashmir+Ladakh
+Jammu and Kashmir,2022,hiv_positive,63,data_raw/india_tb_report/ITR2023.pdf,226,Annexure 2.2,source_nacp;member_not_printed:Ladakh
+Jharkhand,2022,hiv_known,55475,data_raw/india_tb_report/ITR2023.pdf,225,Annexure 2.1,
+Jharkhand,2022,hiv_positive,355,data_raw/india_tb_report/ITR2023.pdf,226,Annexure 2.2,source_nacp
+Karnataka,2022,hiv_known,77153,data_raw/india_tb_report/ITR2023.pdf,225,Annexure 2.1,
+Karnataka,2022,hiv_positive,3979,data_raw/india_tb_report/ITR2023.pdf,226,Annexure 2.2,source_nacp
+Kerala,2022,hiv_known,22385,data_raw/india_tb_report/ITR2023.pdf,225,Annexure 2.1,merged:Kerala+Lakshadweep
+Kerala,2022,hiv_positive,215,data_raw/india_tb_report/ITR2023.pdf,226,Annexure 2.2,source_nacp;member_not_printed:Lakshadweep
+Madhya Pradesh,2022,hiv_known,180704,data_raw/india_tb_report/ITR2023.pdf,225,Annexure 2.1,
+Madhya Pradesh,2022,hiv_positive,1268,data_raw/india_tb_report/ITR2023.pdf,226,Annexure 2.2,source_nacp
+Maharashtra,2022,hiv_known,225964,data_raw/india_tb_report/ITR2023.pdf,225,Annexure 2.1,
+Maharashtra,2022,hiv_positive,5948,data_raw/india_tb_report/ITR2023.pdf,226,Annexure 2.2,source_nacp;nacp_row:mumbai
+Manipur,2022,hiv_known,2196,data_raw/india_tb_report/ITR2023.pdf,225,Annexure 2.1,
+Manipur,2022,hiv_positive,176,data_raw/india_tb_report/ITR2023.pdf,226,Annexure 2.2,source_nacp
+Meghalaya,2022,hiv_known,4127,data_raw/india_tb_report/ITR2023.pdf,225,Annexure 2.1,
+Meghalaya,2022,hiv_positive,214,data_raw/india_tb_report/ITR2023.pdf,226,Annexure 2.2,source_nacp
+Mizoram,2022,hiv_known,2095,data_raw/india_tb_report/ITR2023.pdf,225,Annexure 2.1,
+Mizoram,2022,hiv_positive,257,data_raw/india_tb_report/ITR2023.pdf,226,Annexure 2.2,source_nacp
+Nagaland,2022,hiv_known,3986,data_raw/india_tb_report/ITR2023.pdf,225,Annexure 2.1,
+Nagaland,2022,hiv_positive,398,data_raw/india_tb_report/ITR2023.pdf,226,Annexure 2.2,source_nacp
+Odisha,2022,hiv_known,59610,data_raw/india_tb_report/ITR2023.pdf,225,Annexure 2.1,
+Odisha,2022,hiv_positive,625,data_raw/india_tb_report/ITR2023.pdf,226,Annexure 2.2,source_nacp
+Puducherry,2022,hiv_known,1522,data_raw/india_tb_report/ITR2023.pdf,225,Annexure 2.1,
+Puducherry,2022,hiv_positive,27,data_raw/india_tb_report/ITR2023.pdf,226,Annexure 2.2,source_nacp
+Punjab,2022,hiv_known,54553,data_raw/india_tb_report/ITR2023.pdf,225,Annexure 2.1,
+Punjab,2022,hiv_positive,1244,data_raw/india_tb_report/ITR2023.pdf,226,Annexure 2.2,source_nacp
+Rajasthan,2022,hiv_known,163129,data_raw/india_tb_report/ITR2023.pdf,225,Annexure 2.1,
+Rajasthan,2022,hiv_positive,1609,data_raw/india_tb_report/ITR2023.pdf,226,Annexure 2.2,source_nacp
+Sikkim,2022,hiv_known,1386,data_raw/india_tb_report/ITR2023.pdf,225,Annexure 2.1,
+Sikkim,2022,hiv_positive,11,data_raw/india_tb_report/ITR2023.pdf,226,Annexure 2.2,source_nacp
+Tamil Nadu,2022,hiv_known,91803,data_raw/india_tb_report/ITR2023.pdf,225,Annexure 2.1,
+Tamil Nadu,2022,hiv_positive,3035,data_raw/india_tb_report/ITR2023.pdf,226,Annexure 2.2,source_nacp
+Telangana,2022,hiv_known,72496,data_raw/india_tb_report/ITR2023.pdf,225,Annexure 2.1,
+Telangana,2022,hiv_positive,1959,data_raw/india_tb_report/ITR2023.pdf,226,Annexure 2.2,source_nacp
+Tripura,2022,hiv_known,3222,data_raw/india_tb_report/ITR2023.pdf,225,Annexure 2.1,
+Tripura,2022,hiv_positive,55,data_raw/india_tb_report/ITR2023.pdf,226,Annexure 2.2,source_nacp
+Uttar Pradesh,2022,hiv_known,521631,data_raw/india_tb_report/ITR2023.pdf,225,Annexure 2.1,
+Uttar Pradesh,2022,hiv_positive,2893,data_raw/india_tb_report/ITR2023.pdf,226,Annexure 2.2,source_nacp
+Uttarakhand,2022,hiv_known,26930,data_raw/india_tb_report/ITR2023.pdf,225,Annexure 2.1,
+Uttarakhand,2022,hiv_positive,195,data_raw/india_tb_report/ITR2023.pdf,226,Annexure 2.2,source_nacp
+West Bengal,2022,hiv_known,98565,data_raw/india_tb_report/ITR2023.pdf,225,Annexure 2.1,
+West Bengal,2022,hiv_positive,1214,data_raw/india_tb_report/ITR2023.pdf,226,Annexure 2.2,source_nacp
+Andaman and Nicobar Islands,2023,hiv_known,541,data_raw/india_tb_report/ITR2024.pdf,199,Annexure 2.1,
+Andaman and Nicobar Islands,2023,hiv_positive,4,data_raw/india_tb_report/ITR2024.pdf,200,Annexure 2.2,source_nacp
+Andhra Pradesh,2023,hiv_known,89207,data_raw/india_tb_report/ITR2024.pdf,199,Annexure 2.1,
+Andhra Pradesh,2023,hiv_positive,3817,data_raw/india_tb_report/ITR2024.pdf,200,Annexure 2.2,source_nacp
+Arunachal Pradesh,2023,hiv_known,2496,data_raw/india_tb_report/ITR2024.pdf,199,Annexure 2.1,
+Arunachal Pradesh,2023,hiv_positive,16,data_raw/india_tb_report/ITR2024.pdf,200,Annexure 2.2,source_nacp
+Assam,2023,hiv_known,48601,data_raw/india_tb_report/ITR2024.pdf,199,Annexure 2.1,
+Assam,2023,hiv_positive,365,data_raw/india_tb_report/ITR2024.pdf,200,Annexure 2.2,source_nacp
+Bihar,2023,hiv_known,166613,data_raw/india_tb_report/ITR2024.pdf,199,Annexure 2.1,
+Bihar,2023,hiv_positive,1593,data_raw/india_tb_report/ITR2024.pdf,200,Annexure 2.2,source_nacp
+Chandigarh,2023,hiv_known,3761,data_raw/india_tb_report/ITR2024.pdf,199,Annexure 2.1,
+Chandigarh,2023,hiv_positive,170,data_raw/india_tb_report/ITR2024.pdf,200,Annexure 2.2,source_nacp
+Chhattisgarh,2023,hiv_known,37301,data_raw/india_tb_report/ITR2024.pdf,199,Annexure 2.1,
+Chhattisgarh,2023,hiv_positive,427,data_raw/india_tb_report/ITR2024.pdf,200,Annexure 2.2,source_nacp
+Delhi,2023,hiv_known,74199,data_raw/india_tb_report/ITR2024.pdf,199,Annexure 2.1,
+Delhi,2023,hiv_positive,984,data_raw/india_tb_report/ITR2024.pdf,200,Annexure 2.2,source_nacp
+Goa,2023,hiv_known,1737,data_raw/india_tb_report/ITR2024.pdf,199,Annexure 2.1,
+Goa,2023,hiv_positive,52,data_raw/india_tb_report/ITR2024.pdf,200,Annexure 2.2,source_nacp
+Gujarat,2023,hiv_known,137845,data_raw/india_tb_report/ITR2024.pdf,199,Annexure 2.1,merged:Gujarat+Dadra and Nagar Haveli and Daman and Diu
+Gujarat,2023,hiv_positive,2674,data_raw/india_tb_report/ITR2024.pdf,200,Annexure 2.2,source_nacp;nacp_row:dadra and nagar haveli
+Haryana,2023,hiv_known,79200,data_raw/india_tb_report/ITR2024.pdf,199,Annexure 2.1,
+Haryana,2023,hiv_positive,696,data_raw/india_tb_report/ITR2024.pdf,200,Annexure 2.2,source_nacp
+Himachal Pradesh,2023,hiv_known,15871,data_raw/india_tb_report/ITR2024.pdf,199,Annexure 2.1,
+Himachal Pradesh,2023,hiv_positive,92,data_raw/india_tb_report/ITR2024.pdf,200,Annexure 2.2,source_nacp
+Jammu and Kashmir,2023,hiv_known,11612,data_raw/india_tb_report/ITR2024.pdf,199,Annexure 2.1,merged:Jammu and Kashmir+Ladakh
+Jammu and Kashmir,2023,hiv_positive,51,data_raw/india_tb_report/ITR2024.pdf,200,Annexure 2.2,source_nacp;member_not_printed:Ladakh
+Jharkhand,2023,hiv_known,59753,data_raw/india_tb_report/ITR2024.pdf,199,Annexure 2.1,
+Jharkhand,2023,hiv_positive,349,data_raw/india_tb_report/ITR2024.pdf,200,Annexure 2.2,source_nacp
+Karnataka,2023,hiv_known,77406,data_raw/india_tb_report/ITR2024.pdf,199,Annexure 2.1,
+Karnataka,2023,hiv_positive,3665,data_raw/india_tb_report/ITR2024.pdf,200,Annexure 2.2,source_nacp
+Kerala,2023,hiv_known,21129,data_raw/india_tb_report/ITR2024.pdf,199,Annexure 2.1,merged:Kerala+Lakshadweep
+Kerala,2023,hiv_positive,227,data_raw/india_tb_report/ITR2024.pdf,200,Annexure 2.2,source_nacp;member_not_printed:Lakshadweep
+Madhya Pradesh,2023,hiv_known,176110,data_raw/india_tb_report/ITR2024.pdf,199,Annexure 2.1,
+Madhya Pradesh,2023,hiv_positive,1392,data_raw/india_tb_report/ITR2024.pdf,200,Annexure 2.2,source_nacp
+Maharashtra,2023,hiv_known,216082,data_raw/india_tb_report/ITR2024.pdf,199,Annexure 2.1,
+Maharashtra,2023,hiv_positive,4974,data_raw/india_tb_report/ITR2024.pdf,200,Annexure 2.2,source_nacp;nacp_row:mumbai
+Manipur,2023,hiv_known,2202,data_raw/india_tb_report/ITR2024.pdf,199,Annexure 2.1,
+Manipur,2023,hiv_positive,103,data_raw/india_tb_report/ITR2024.pdf,200,Annexure 2.2,source_nacp
+Meghalaya,2023,hiv_known,4261,data_raw/india_tb_report/ITR2024.pdf,199,Annexure 2.1,
+Meghalaya,2023,hiv_positive,163,data_raw/india_tb_report/ITR2024.pdf,200,Annexure 2.2,source_nacp
+Mizoram,2023,hiv_known,2284,data_raw/india_tb_report/ITR2024.pdf,199,Annexure 2.1,
+Mizoram,2023,hiv_positive,226,data_raw/india_tb_report/ITR2024.pdf,200,Annexure 2.2,source_nacp
+Nagaland,2023,hiv_known,4161,data_raw/india_tb_report/ITR2024.pdf,199,Annexure 2.1,
+Nagaland,2023,hiv_positive,360,data_raw/india_tb_report/ITR2024.pdf,200,Annexure 2.2,source_nacp
+Odisha,2023,hiv_known,61224,data_raw/india_tb_report/ITR2024.pdf,199,Annexure 2.1,
+Odisha,2023,hiv_positive,686,data_raw/india_tb_report/ITR2024.pdf,200,Annexure 2.2,source_nacp
+Puducherry,2023,hiv_known,1596,data_raw/india_tb_report/ITR2024.pdf,199,Annexure 2.1,
+Puducherry,2023,hiv_positive,26,data_raw/india_tb_report/ITR2024.pdf,200,Annexure 2.2,source_nacp
+Punjab,2023,hiv_known,53855,data_raw/india_tb_report/ITR2024.pdf,199,Annexure 2.1,
+Punjab,2023,hiv_positive,1032,data_raw/india_tb_report/ITR2024.pdf,200,Annexure 2.2,source_nacp
+Rajasthan,2023,hiv_known,155748,data_raw/india_tb_report/ITR2024.pdf,199,Annexure 2.1,
+Rajasthan,2023,hiv_positive,1458,data_raw/india_tb_report/ITR2024.pdf,200,Annexure 2.2,source_nacp
+Sikkim,2023,hiv_known,1353,data_raw/india_tb_report/ITR2024.pdf,199,Annexure 2.1,
+Sikkim,2023,hiv_positive,7,data_raw/india_tb_report/ITR2024.pdf,200,Annexure 2.2,source_nacp
+Tamil Nadu,2023,hiv_known,96157,data_raw/india_tb_report/ITR2024.pdf,199,Annexure 2.1,
+Tamil Nadu,2023,hiv_positive,2573,data_raw/india_tb_report/ITR2024.pdf,200,Annexure 2.2,source_nacp
+Telangana,2023,hiv_known,55075,data_raw/india_tb_report/ITR2024.pdf,199,Annexure 2.1,
+Telangana,2023,hiv_positive,1740,data_raw/india_tb_report/ITR2024.pdf,200,Annexure 2.2,source_nacp
+Tripura,2023,hiv_known,3514,data_raw/india_tb_report/ITR2024.pdf,199,Annexure 2.1,
+Tripura,2023,hiv_positive,53,data_raw/india_tb_report/ITR2024.pdf,200,Annexure 2.2,source_nacp
+Uttar Pradesh,2023,hiv_known,634065,data_raw/india_tb_report/ITR2024.pdf,199,Annexure 2.1,
+Uttar Pradesh,2023,hiv_positive,3111,data_raw/india_tb_report/ITR2024.pdf,200,Annexure 2.2,source_nacp
+Uttarakhand,2023,hiv_known,26039,data_raw/india_tb_report/ITR2024.pdf,199,Annexure 2.1,
+Uttarakhand,2023,hiv_positive,174,data_raw/india_tb_report/ITR2024.pdf,200,Annexure 2.2,source_nacp
+West Bengal,2023,hiv_known,99093,data_raw/india_tb_report/ITR2024.pdf,199,Annexure 2.1,
+West Bengal,2023,hiv_positive,1216,data_raw/india_tb_report/ITR2024.pdf,200,Annexure 2.2,source_nacp
