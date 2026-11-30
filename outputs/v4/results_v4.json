@@ -1,0 +1,314 @@
+{
+ "H": {
+  "boot_ci95": [
+   0.25184742766338397,
+   0.925742833307099
+  ],
+  "ci95": [
+   0.029122870312926485,
+   1.037046596472434
+  ],
+  "df": 32,
+  "diff": 0.5330847333926803,
+  "label": "not supported",
+  "n_boot": 1999,
+  "n_boot_ok": 1924,
+  "n_units": 33,
+  "p_one_sided": 0.9805895328118337,
+  "se": 0.2474120543501355
+ },
+ "P1": {
+  "beta": 0.8372500861146541,
+  "ci95": [
+   0.7180605068011991,
+   0.9564396654281091
+  ],
+  "df": 32,
+  "excluded_singleton_units": [],
+  "label": "supported",
+  "n_excluded_singletons": 0,
+  "n_rows": 165,
+  "n_units": 33,
+  "null": 1.0,
+  "ols_beta": 0.8950323916813843,
+  "ols_ci95": [
+   0.7965978208610106,
+   0.9934669625017579
+  ],
+  "ols_p_one_sided": 0.01868281973137777,
+  "ols_se": 0.04832488561121235,
+  "ols_wcr_p_one_sided": 0.0131,
+  "p_one_sided": 0.004498876833718601,
+  "pearson_phi": 19.852005890899854,
+  "se": 0.05851422664179568,
+  "with_log_n": false
+ },
+ "P1_hiv": {
+  "beta": 0.3041653527219677,
+  "ci95": [
+   0.011163693817175968,
+   0.5971670116267594
+  ],
+  "df": 32,
+  "excluded_singleton_units": [],
+  "n_excluded_singletons": 0,
+  "n_rows": 165,
+  "n_units": 33,
+  "null": 1.0,
+  "ols_beta": 0.15879383104307976,
+  "ols_ci95": [
+   -0.2575938003864156,
+   0.5751814624725751
+  ],
+  "ols_p_one_sided": 0.00012658818863115945,
+  "ols_se": 0.2044188793739246,
+  "ols_wcr_p_one_sided": 0.0001,
+  "p_one_sided": 1.5929530512770486e-05,
+  "pearson_phi": 16.17239848657236,
+  "se": 0.1438445002854513,
+  "with_log_n": false
+ },
+ "P2_2023": {
+  "median_oe_cal": 0.41102558791966326,
+  "median_oe_rr": 0.24679513809248488,
+  "n_p_below_half_ge_0.95_cal": 15,
+  "n_states": 33,
+  "n_within_band": 4
+ },
+ "P3": {
+  "adjust": [
+   "identified",
+   "prog_quality"
+  ],
+  "beta": 0.04380065295529098,
+  "ci95": [
+   -0.35541881288642374,
+   0.44302011879700576
+  ],
+  "columns": [
+   "identified_share",
+   "hiv_test_cov",
+   "ltfu_rate"
+  ],
+  "df": 32,
+  "estimable": true,
+  "excluded_singleton_units": [],
+  "label": "inconclusive",
+  "mde": 0.4991655478664746,
+  "n_excluded_rows": 0,
+  "n_rows": 99,
+  "n_units": 33,
+  "outcome": "prog_died",
+  "p_one_sided": 0.5877101361030722,
+  "pearson_phi": 25.979521824493638,
+  "plausible_effect": -0.045520515301809304,
+  "se": 0.1959904417704548,
+  "underpowered": true
+ },
+ "P3_negative_control": {
+  "adjust": [
+   "identified",
+   "prog_quality"
+  ],
+  "beta": -0.6808303534615004,
+  "ci95": [
+   -1.4135687255835852,
+   0.051908018660584254
+  ],
+  "columns": [
+   "identified_share",
+   "hiv_test_cov",
+   "ltfu_rate"
+  ],
+  "df": 32,
+  "estimable": true,
+  "excluded_singleton_units": [],
+  "n_excluded_rows": 0,
+  "n_rows": 99,
+  "n_units": 33,
+  "outcome": "prog_died_dr",
+  "p_one_sided": 0.03374113923041214,
+  "pearson_phi": 4.532278626498483,
+  "se": 0.3597262396801829
+ },
+ "action_flags_2023": {
+  "extend_screening": 10,
+  "link_to_care": 27,
+  "on_track": 4,
+  "verify_screening": 9
+ },
+ "holm": {
+  "p_holm": [
+   0.013496630501155803,
+   1.0,
+   1.0
+  ],
+  "p_raw": [
+   0.004498876833718601,
+   0.9805895328118337,
+   0.5877101361030722
+  ],
+  "tests": [
+   "P1",
+   "H",
+   "P3"
+  ]
+ },
+ "inputs_sha256": {
+  "data/external/death_panel_same.csv": "7272a37d6eac77d7fd73419b05310da9585af13c5a56b4f2c089351ca986ed8c",
+  "data/external/literature_inputs.csv": "bc9b5f7e92921e6fdd0962a51445de45346e754fa0a163b160f0b413223d2dc2",
+  "data/external/priority_state_panel.csv": "78633bd3dc5e65a4cb552e71dc40d8a9cb53a7171f2f758b4f6196735c842799",
+  "data/extracted/dm_panel.csv": "7a7ab4a65de89afd403743c1278ee44133d2aa3f559f1834c77cd97144b4c043",
+  "data/extracted/hiv_panel.csv": "dc32f88e15f2dfe83e61453cbe2fbee6d0fe165d523c81b48dcf210786f5e875",
+  "outputs/reference_prevalence.csv": "9fdf7d5a27d5ccf1fcda53e8ed636dac29099efb618c84fe834cecece810aa38"
+ },
+ "leave_one_out": {
+  "P1": {
+   "max": 0.8909863101736828,
+   "min": 0.8170481320735656,
+   "unit_at_max": "Uttar Pradesh",
+   "unit_at_min": "Bihar"
+  },
+  "P1_hiv": {
+   "max": 0.3799173287800849,
+   "min": 0.22079489484427128,
+   "unit_at_max": "Maharashtra",
+   "unit_at_min": "Andhra Pradesh"
+  },
+  "P3": {
+   "max": 0.17907343432338352,
+   "min": -0.07584510374755593,
+   "unit_at_max": "Kerala",
+   "unit_at_min": "Andhra Pradesh"
+  }
+ },
+ "national": {
+  "attrib_deaths_2022": {
+   "hi": 29204.373689508102,
+   "lo": 14174.854519601193,
+   "median": 21445.564569408903
+  },
+  "attrib_notified_2023": {
+   "hi": 776746.8493214649,
+   "lo": 374456.52159113117,
+   "median": 568419.5151845198
+  },
+  "deaths_averted": {
+   "hi": 1278.3452017506504,
+   "lo": 487.27732191002934,
+   "median": 839.0762652505412
+  },
+  "extra_recorded": 169926.71667136566,
+  "extra_started": 50406.40000000001
+ },
+ "p_india": 0.13683373210271899,
+ "pca_2023": {
+  "explained": [
+   0.44453944176128496,
+   0.16011146656067796
+  ],
+  "n_units": 33,
+  "names": [
+   "S1",
+   "S2",
+   "S5",
+   "S6",
+   "ltfu_2022",
+   "C1",
+   "y",
+   "C3"
+  ],
+  "pc1": [
+   0.2989432937866613,
+   -0.3529892440520208,
+   -0.2830026969471235,
+   -0.3054964631211468,
+   -0.38993484791094196,
+   0.4802375885559233,
+   0.21592670684099444,
+   0.4281485903517086
+  ],
+  "pc2": [
+   -0.051227070169064685,
+   -0.3633316663465526,
+   0.16223548189629708,
+   0.29176235299513414,
+   0.44236431807694,
+   -0.1837931836516297,
+   0.6407202216632624,
+   0.33753775875841124
+  ]
+ },
+ "plan_sha256": "b0136ce4db9b4d589129b43f0a3999beb99277e6d5691cf609e04e4721185e49",
+ "rank_reversal_2023": {
+  "n_moved_5plus": 23,
+  "spearman": 0.3108288770053476
+ },
+ "selection_bound": {
+  "below_bound": true,
+  "p1_upper": 0.9564396654281091,
+  "pooled_floor_0.5": 0.8981603098928254,
+  "pooled_floor_1": 1.7963206197856507
+ },
+ "sensitivity": {
+  "P1_logN": {
+   "beta": 0.8384050317143419,
+   "hi": 1.0102263495794286,
+   "label": "supported",
+   "lo": 0.6665837138492552,
+   "p": 0.032187477643482856,
+   "spec": "years=all;model=poisson;logN=True"
+  },
+  "P1_no2021": {
+   "beta": 0.8334081407877483,
+   "hi": 0.955643925163114,
+   "label": "supported",
+   "lo": 0.7111723564123825,
+   "p": 0.0045580611106683004,
+   "spec": "years=no2021;model=poisson;logN=False"
+  },
+  "P3_no2018": {
+   "beta": 0.29706548238277747,
+   "hi": 0.6268048250386583,
+   "label": "not supported",
+   "lo": -0.03267386027310337,
+   "p": 0.9620988993380098,
+   "spec": "cohorts=no2018;adjust=dag"
+  },
+  "P3_none": {
+   "beta": 0.12511786508432549,
+   "hi": 0.25008170985793304,
+   "label": "not supported",
+   "lo": 0.0001540203107179422,
+   "p": 0.9751326297822395,
+   "spec": "cohorts=all;adjust=none"
+  },
+  "P3_pc1": {
+   "beta": -0.10387324547405002,
+   "hi": 0.24089625166630396,
+   "label": "inconclusive",
+   "lo": -0.448642742614404,
+   "p": 0.2718779825742101,
+   "spec": "cohorts=all;adjust=pc1"
+  }
+ },
+ "settings": {
+  "fast": false,
+  "n_boot": 9999,
+  "n_draws": 10000,
+  "n_pairs": 1999,
+  "seed": 20261130
+ },
+ "spec_agreement": {
+  "P1": {
+   "n": 8,
+   "share_label": 0.75,
+   "share_sign": 1.0
+  },
+  "P3": {
+   "n": 6,
+   "share_label": 0.3333333333333333,
+   "share_sign": 0.8333333333333334
+  }
+ }
+}

@@ -20,6 +20,8 @@ PROXIES: dict[str, tuple[str, ...]] = {
     "prog_quality": ("hiv_test_cov", "ltfu_rate"),
     "hiv": ("hiv_pos_rate",),
     "recording": ("coverage_pct",),
+    # sensitivity: first principal component of the two programme-quality proxies
+    "prog_quality_pc1": ("quality_pc1",),
 }
 
 

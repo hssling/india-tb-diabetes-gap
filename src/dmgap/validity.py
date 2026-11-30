@@ -37,23 +37,35 @@ def usable(rows: list[dict]) -> tuple[list[dict], list[dict]]:
     return [r for r in keep if r["unit"] not in zero], out
 
 
-def p1(rows: list[dict], null: float = 1.0, n_boot: int = N_BOOT, seed: int = fe.SEED) -> dict:
+def p1(rows: list[dict], null: float = 1.0, n_boot: int = N_BOOT, seed: int = fe.SEED,
+       with_log_n: bool = False) -> dict:
     """Poisson FE elasticity of D with respect to K; one-sided test of beta < null, plus the
-    OLS sensitivity log(D + 0.5) on log K with a restricted wild cluster bootstrap."""
+    OLS sensitivity log(D + 0.5) on log K with a restricted wild cluster bootstrap (skipped when
+    n_boot = 0). `with_log_n` adds log N (rows need "N") as a covariate."""
     use, excluded = usable(rows)
+    if with_log_n:
+        excluded += [{"unit": r["unit"], "year": r["year"], "reason": "N missing"} for r in use
+                     if not r.get("N")]
+        use = [r for r in use if r.get("N")]
     use, singles = fe.drop_singletons(use)
     unit, year = [r["unit"] for r in use], [r["year"] for r in use]
     lk = np.log([float(r["K"]) for r in use])
     d = np.array([float(r["D"]) for r in use])
-    fit = fe.poisson_fe(d, lk, unit, year)
+    cov = np.log([float(r["N"]) for r in use]).reshape(-1, 1) if with_log_n else None
+    fit = fe.poisson_fe(d, lk, unit, year, covars=cov)
     fit["p_one_sided"] = fe.p_one_sided(fit, null, "less")
-    X = fe.fe_design(lk, unit, year)
+    X = fe.fe_design(lk, unit, year, cov)
+    b, se = fe.ols_cluster(np.log(d + 0.5), X, np.array(unit))
+    from scipy.stats import t as t_dist
+    half = t_dist.ppf(0.975, fit["df"]) * se[1]
+    fit["ols_beta"], fit["ols_se"] = float(b[1]), float(se[1])
+    fit["ols_ci95"] = [float(b[1] - half), float(b[1] + half)]
+    fit["ols_p_one_sided"] = float(t_dist.cdf((b[1] - null) / se[1], fit["df"]))
     ystar = np.log(d + 0.5) - null * lk
-    fit["ols_beta"] = float(np.linalg.lstsq(X, np.log(d + 0.5), rcond=None)[0][1])
-    fit["ols_wcr_p_one_sided"] = fe.wild_cluster_p(ystar, X, 1, np.array(unit), n_boot=n_boot,
-                                                   seed=seed, direction="less")
+    fit["ols_wcr_p_one_sided"] = (fe.wild_cluster_p(ystar, X, 1, np.array(unit), n_boot=n_boot,
+                                                    seed=seed, direction="less") if n_boot else None)
     fit.update({"null": null, "excluded": excluded, "excluded_singleton_units": singles,
-                "n_excluded_singletons": len(singles)})
+                "n_excluded_singletons": len(singles), "with_log_n": with_log_n})
     return fit
 
 
@@ -100,6 +112,8 @@ def diff_elasticity(dm_rows: list[dict], hiv_rows: list[dict], n_boot: int = 199
         except Exception:  # noqa: BLE001 - a resample with a degenerate design is skipped and counted
             continue
     boots = np.array(boots)
+    if boots.size == 0:
+        boots = np.array([np.nan])
     return {"diff": diff, "se": se, "df": G - 1, "ci95": [diff - half, diff + half],
             "p_one_sided": float(t_dist.cdf(diff / se, G - 1)),
             "boot_ci95": [float(np.percentile(boots, 2.5)), float(np.percentile(boots, 97.5))],
