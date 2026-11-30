@@ -1,0 +1,4 @@
+key,value,lo,hi,source,doi,page_or_table,verified_on
+rr_tb_given_dm,3.11,2.27,4.26,"Jeon CY, Murray MB. PLoS Med 2008;5:e152 (PMID 18630984); random-effects pooled RR, cohort studies",10.1371/journal.pmed.0050152,Abstract (Europe PMC); correction PMC2522258 changes only Box 1 numbering,2026-11-30
+rr_death_given_dm,1.89,1.52,2.36,"Baker MA, Harries AD, Jeon CY, et al. BMC Med 2011;9:81 (PMID 21722362); pooled unadjusted RR of death during TB treatment, 23 studies (adjusted, 4 studies: 4.95, 2.69-9.10)",10.1186/1741-7015-9-81,Abstract (Europe PMC),2026-11-30
+tbdm_prev_india,0.20,0.15,0.27,"Samal J, Shree N, Kosalram K, et al. BMC Pulm Med 2026;26:555 (PMID 43015669; PMC13756956); pooled prevalence of DM among TB patients in India, 22 studies, 67,155 people; case definitions vary by study",10.1186/s12890-026-04598-0,Abstract and full text (Europe PMC),2026-11-30

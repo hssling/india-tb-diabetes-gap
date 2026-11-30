@@ -24,6 +24,7 @@ EXT = ROOT / "data" / "external"
 DEATHS_CSV = EXT / "death_panel_same.csv"
 INDICATORS_CSV = EXT / "priority_state_panel.csv"
 MANIFEST = EXT / "MANIFEST.csv"
+LITERATURE_CSV = EXT / "literature_inputs.csv"
 
 DEATH_UNIT = {"Jammu and Kashmir (incl. Ladakh)": "Jammu and Kashmir",
               **crosswalk.MERGED_INTO}
@@ -101,3 +102,14 @@ def require_units(rows: list[dict], units) -> None:
     missing = [u for u in units if u not in have]
     if missing:
         raise KeyError("units missing: " + ", ".join(missing))
+
+
+def literature_inputs(path: Path = LITERATURE_CSV) -> dict[str, dict]:
+    """Published inputs verified against their sources (docs/inputs_v4.md)."""
+    with open(path, encoding="utf-8", newline="") as f:
+        out = {}
+        for r in csv.DictReader(f):
+            for k in ("value", "lo", "hi"):
+                r[k] = float(r[k])
+            out[r["key"]] = r
+    return out
