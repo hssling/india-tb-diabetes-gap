@@ -140,6 +140,18 @@ whether TB programme indicators measure what they claim (death recording, proven
 - **Indicator redesign, made concrete.** A proposed reporting rule: screening coverage is reported together with
   the yield and its expected band for the State (from P2), so that a coverage figure is accepted only when its yield
   is plausible. The paper shows what each State's 2023 report would look like under this rule.
+- **Attributable burden (added 30 Nov 2026, author's request).** Population attributable fraction of TB due to
+  diabetes by State, PAF_u = p_u(RR − 1)/(1 + p_u(RR − 1)), applied to notifications and to programme deaths, with
+  RR and p_u uncertainty by draws. Descriptive context: it shows where diabetes drives the most TB, which weights the
+  action matrix. Literature has national estimates; the State layer is presented as context, not a novelty claim.
+- **Projections (scenarios, labelled as such).** Per State and nationally, per year: (a) additional TB patients with
+  diabetes recorded if yield reached the lower bound of its expected band; (b) additional people started on diabetes
+  treatment if linkage reached 90%; (c) TB deaths that linkage might avert, using the verified death RR and the same
+  "half the excess" assumption as P3. All with draws over the literature inputs; never called forecasts.
+- **Economic evaluation: not a full cost-effectiveness analysis.** It would need costs and effects of linkage the
+  data do not contain, would rest almost entirely on assumptions, and would need its own reporting standard (CHEERS)
+  and word budget. At most, if a verified Indian unit cost of a glucose test is found, one scenario line gives the
+  test cost per additional TB–DM patient recorded. A proper economic evaluation is a separate paper.
 - **Practice points:** record the glucose test and its value, separate new from known diabetes in the register, and
   count linkage as treatment started. Each is tied to the finding that motivates it.
 
