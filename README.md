@@ -44,6 +44,7 @@ python -I src/extract/itr_hiv.py     # HIV tables (needs data_raw/)
 python -I src/run_v4.py              # about 20 minutes; refuses to run if the plan changed
 python -I src/figures_v4.py
 python -I verification/mutate_v4.py  # each mutant must fail a test
+python -I src/posthoc_v4.py          # post hoc analyses (exploratory), outputs/v4/posthoc_v4.json
 ```
 
 Inputs from the author's other repositories are byte copies in `data/external/` with their
@@ -316,7 +317,7 @@ every row.
 
 ## Citation and licences
 
-Cite as in [`CITATION.cff`](CITATION.cff). Version 1.3.0 adds the screening-validity analysis described above. Version 1.3.0 is archived on Zenodo: [10.5281/zenodo.24694256](https://doi.org/10.5281/zenodo.24694256). Version 1.2.0 adds the build and checks of the current manuscript's display items and supplementary material (`exhibits/make_dmscrr.py`, `verification/dmscrr.py`); analysis and outputs are unchanged. Its supplementary material has its own numbering (Tables S1-S14, Figure S1); `docs/online_material/` keeps the numbering of the earlier version. Version 1.2.0 is archived on Zenodo: [10.5281/zenodo.24506047](https://doi.org/10.5281/zenodo.24506047). Version 1.1.1 (with the online material, numbered by first citation):
+Cite as in [`CITATION.cff`](CITATION.cff). Version 1.3.0 adds the screening-validity analysis described above. Version 1.3.0 is archived on Zenodo: [10.5281/zenodo.24694256](https://doi.org/10.5281/zenodo.24694256). Version 1.3.1 adds the post hoc analyses listed in `DEVIATIONS_v4.md`. Version 1.2.0 adds the build and checks of the current manuscript's display items and supplementary material (`exhibits/make_dmscrr.py`, `verification/dmscrr.py`); analysis and outputs are unchanged. Its supplementary material has its own numbering (Tables S1-S14, Figure S1); `docs/online_material/` keeps the numbering of the earlier version. Version 1.2.0 is archived on Zenodo: [10.5281/zenodo.24506047](https://doi.org/10.5281/zenodo.24506047). Version 1.1.1 (with the online material, numbered by first citation):
 [10.5281/zenodo.24475585](https://doi.org/10.5281/zenodo.24475585); version 1.1.0: [10.5281/zenodo.24475024](https://doi.org/10.5281/zenodo.24475024); version 1.0.0:
 [10.5281/zenodo.24425259](https://doi.org/10.5281/zenodo.24425259) (all versions:
 [10.5281/zenodo.24425258](https://doi.org/10.5281/zenodo.24425258)). Author: Siddalingaiah H S

@@ -1,0 +1,174 @@
+{
+ "coverage_bands": {
+  "50-89%": {
+   "ci95": [
+    0.7617915516761727,
+    0.927399968464782
+   ],
+   "yield_ratio": 0.8405268948708423
+  },
+  ">=90%": {
+   "ci95": [
+    0.7496190655144443,
+    0.9519178152371839
+   ],
+   "yield_ratio": 0.8447341256896451
+  },
+  "n_by_band": {
+   "50-89%": 62,
+   "<50%": 35,
+   ">=90%": 68
+  },
+  "reference": "<50%"
+ },
+ "coverage_split": {
+  "b_coverage": 0.8384050317143372,
+  "b_notified": 0.8328670508200576,
+  "ci_coverage": [
+   0.6665837138472831,
+   1.0102263495813915
+  ],
+  "ci_notified": [
+   0.4266188778980241,
+   1.239115223742091
+  ],
+  "n_rows": 165
+ },
+ "flags_by_m": {
+  "0.10": [
+   "Gujarat",
+   "Telangana"
+  ],
+  "0.15": [
+   "Gujarat",
+   "Haryana",
+   "Jharkhand",
+   "Madhya Pradesh",
+   "Maharashtra",
+   "Mizoram",
+   "Odisha",
+   "Telangana",
+   "Uttar Pradesh"
+  ],
+  "0.20": [
+   "Andhra Pradesh",
+   "Gujarat",
+   "Haryana",
+   "Himachal Pradesh",
+   "Jharkhand",
+   "Madhya Pradesh",
+   "Maharashtra",
+   "Mizoram",
+   "Odisha",
+   "Sikkim",
+   "Telangana",
+   "Uttar Pradesh",
+   "Uttarakhand",
+   "West Bengal"
+  ],
+  "0.25": [
+   "Andhra Pradesh",
+   "Chhattisgarh",
+   "Gujarat",
+   "Haryana",
+   "Himachal Pradesh",
+   "Jammu and Kashmir",
+   "Jharkhand",
+   "Madhya Pradesh",
+   "Maharashtra",
+   "Mizoram",
+   "Odisha",
+   "Punjab",
+   "Sikkim",
+   "Telangana",
+   "Tripura",
+   "Uttar Pradesh",
+   "Uttarakhand",
+   "West Bengal"
+  ]
+ },
+ "flags_main_check": [
+  "Gujarat",
+  "Haryana",
+  "Jharkhand",
+  "Madhya Pradesh",
+  "Maharashtra",
+  "Mizoram",
+  "Odisha",
+  "Telangana",
+  "Uttar Pradesh"
+ ],
+ "flags_test_sensitivity": {
+  "flagged": [
+   "Gujarat",
+   "Haryana",
+   "Jharkhand",
+   "Madhya Pradesh",
+   "Maharashtra",
+   "Mizoram",
+   "Odisha",
+   "Telangana",
+   "Uttar Pradesh"
+  ],
+  "s": 1.0
+ },
+ "hiv_2018_2021": {
+  "beta": 0.14899887317776955,
+  "ci95": [
+   -0.12410549430350853,
+   0.42210324065904764
+  ]
+ },
+ "label": "post hoc (exploratory); not part of the fingerprinted plan",
+ "long_difference_2019_2023": {
+  "ci95": [
+   0.7635612319231068,
+   1.0884400086012525
+  ],
+  "n_states": 33,
+  "slope": 0.9260006202621797
+ },
+ "p1_without_2018": {
+  "beta": 0.8730467911176063,
+  "ci95": [
+   0.7098363809822328,
+   1.0362572012529798
+  ]
+ },
+ "p3_per_point": {
+  "beta_per_1pt": 0.002056208869569794,
+  "ci95_per_1pt": [
+   -0.03701833674269911,
+   0.04113075448183869
+  ],
+  "linked_share_pct_range": [
+   0.06968706739869478,
+   29.96632996632997
+  ],
+  "median_within_state_range_pts": 4.151830194646179
+ },
+ "pooling_max_shift": 0.010127919950259301,
+ "rank_permutation": {
+  "expected_moved_5plus": 24.6024,
+  "moved_95": [
+   20.0,
+   29.0
+  ],
+  "p_le_observed": 0.32175,
+  "spearman_null_95": [
+   -0.34125167112299465,
+   0.3472677139037426
+  ]
+ },
+ "tipping_m": {
+  "Gujarat": 0.09,
+  "Haryana": 0.15,
+  "Jharkhand": 0.13,
+  "Madhya Pradesh": 0.15,
+  "Maharashtra": 0.13,
+  "Mizoram": 0.12,
+  "Odisha": 0.14,
+  "Telangana": 0.1,
+  "Uttar Pradesh": 0.12
+ }
+}
