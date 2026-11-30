@@ -1,0 +1,3 @@
+path,origin,bytes,sha256
+data/external/death_panel_same.csv,copy of hssling/tb-death-recording v1.0.0 data/panel_same.csv (DOI 10.5281/zenodo.24662356),18266,8181614a021ade7df9518c1a674fb5879ddc310271a64f33f69d72305ac7bb23
+data/external/priority_state_panel.csv,copy of hssling/india-tb-priority-tool v1.0.1 data/extracted/state_panel.csv (DOI 10.5281/zenodo.24411057),70278,78633bd3dc5e65a4cb552e71dc40d8a9cb53a7171f2f758b4f6196735c842799
