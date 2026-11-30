@@ -3,3 +3,4 @@
 *.png binary
 *.tif binary
 *.docx binary
+data/external/*.csv -text
