@@ -8,7 +8,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "dmgap"
-version = "1.2.0"
+version = "1.3.0"
 description = "The diabetes-TB gap in India's States: screening and detection gaps (registered analysis plan)"
 requires-python = ">=3.14"
 license = "MIT"
@@ -16,6 +16,9 @@ dependencies = [
     "tbprio @ git+https://github.com/hssling/india-tb-priority-tool@v1.0.1",
     "numpy==2.3.5",
     "scipy==1.16.3",
+    "statsmodels==0.14.5",
+    "matplotlib==3.10.7",
+    "PyMuPDF==1.27.2.3",
 ]
 
 [tool.setuptools]

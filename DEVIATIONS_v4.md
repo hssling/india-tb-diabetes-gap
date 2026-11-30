@@ -1,8 +1,8 @@
 # Departures from the v4 analysis plan
 
 Plan: `docs/analysis_plan_v4.md` (SHA-256 b0136ce4…, approved 30 Nov 2026). The plan text is unchanged.
-The changes below are corrections to the code that implements it, found by an independent review of the
-whole branch on 1 Dec 2026, after the first full run (outputs at commit 6bc2961). Both sets of results
+The changes below are corrections to the code that implements it, found by an independent code review on
+1 Dec 2026, after the first full run (outputs at commit 6bc2961). Both sets of results
 are kept: the first run in git history, the corrected run in `outputs/v4/`.
 
 | # | What was wrong | Correction | Effect on results |

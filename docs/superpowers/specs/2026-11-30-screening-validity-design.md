@@ -4,8 +4,7 @@ Date: 30 Nov 2026. Status: draft for the author's approval.
 
 ## 1. Intent and why
 
-The TB–diabetes cascade paper (v1–v3) was declined without review by Primary Care Diabetes, IJTLD ("relatively small
-amount of new information") and DMSCRR (priority). It describes a cascade against a benchmark taken from the
+The TB–diabetes cascade analysis (v1–v3) describes a cascade against a benchmark taken from the
 States themselves (the 75th-percentile State), so two of its findings are partly true by construction, and it has no
 external yardstick and no consequence.
 
@@ -40,8 +39,7 @@ whether TB programme indicators measure what they claim (death recording, proven
   repo and in a commit) and approved by the author before P1–P3 are computed.
 - No manuscript text in the public repo; the manuscript lives in git-ignored `manuscript/v4/`. Frozen v1–v3 folders
   are untouched.
-- Journal: hybrid or APC-free, verified from its own guide. Proposal: Indian Journal of Tuberculosis (subscription,
-  free; verified 13 Nov 2026); the author decides. Word limits follow the chosen journal.
+- Reporting: word limits follow the chosen outlet.
 
 ## 4. Approaches considered
 

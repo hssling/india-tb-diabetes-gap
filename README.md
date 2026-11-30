@@ -16,6 +16,42 @@ are observational; none is a causal estimate. A low identification ratio, a gap 
 priority may reflect a truly lower diabetes prevalence among a State's people with TB, the
 testing method or recording, and not only missed diabetes.
 
+## Screening validity (version 1.3.0)
+
+Version 1.3.0 adds a second analysis with its own plan,
+[`docs/analysis_plan_v4.md`](docs/analysis_plan_v4.md), approved and fingerprinted
+(SHA-256 in `docs/analysis_plan_v4.sha256`) before any of its estimates. It asks whether the
+recorded screening of TB patients for diabetes behaves like screening:
+
+- **P1.** Within each State, does the number recorded with diabetes rise in proportion to the
+  number recorded as screened (elasticity 1)? Poisson model with State and year fixed effects,
+  standard errors clustered by State, a restricted wild cluster bootstrap and a selection bound.
+- **H.** The same test for TB patients' HIV testing (known status) and TB-HIV co-infection
+  reported by the National AIDS Control Programme, as a comparison.
+- **P3.** Do States that start more TB patients on diabetes treatment record fewer deaths among
+  them? Adjustment set from a causal diagram ([`docs/dag_v4.md`](docs/dag_v4.md)), a power
+  calculation fixed in advance and a negative-control outcome (deaths among drug-resistant
+  patients).
+- **P2 and policy outputs (descriptive).** Recorded yield against an external yardstick with
+  partial pooling ([`docs/inputs_v4.md`](docs/inputs_v4.md) lists the published inputs and how
+  each was verified), coverage with its expected yield band, action flags, rank reversal,
+  attributable burden and scenario projections.
+
+Run from the repository root:
+
+```
+python -I src/extract/itr_hiv.py     # HIV tables (needs data_raw/)
+python -I src/run_v4.py              # about 20 minutes; refuses to run if the plan changed
+python -I src/figures_v4.py
+python -I verification/mutate_v4.py  # each mutant must fail a test
+```
+
+Inputs from the author's other repositories are byte copies in `data/external/` with their
+SHA-256 in `data/external/MANIFEST.csv` (programme deaths: tb-death-recording v1.0.0;
+programme indicators: india-tb-priority-tool v1.0.1). Results are in `outputs/v4/`;
+corrections made after the first run, with results before and after, are in
+[`DEVIATIONS_v4.md`](DEVIATIONS_v4.md).
+
 ## The question
 
 The analysis plan, [`docs/analysis_plan.md`](docs/analysis_plan.md), asks (its section 2):
@@ -201,18 +237,16 @@ recompute with the Python standard library only: p_u, k_b, the 2023 cascade with
 and the k = 1 count, E1 and E2, H1 by its own IRLS, the Spearman sensitivity, H2, the
 scenario and the label) and `check_rerun` (the extraction and the analysis rerun and
 compared byte for byte), then `check_online_material` (the online material regenerated from
-`outputs/` and compared byte for byte, with its wording checked) and the checks of the current,
-private manuscript (`manuscript/v3`, Diabetes & Metabolic Syndrome: Clinical Research & Reviews,
-profile `dmscrr`): `check_manuscript_numbers` (every number traced to `outputs/`; the citation
+`outputs/` and compared byte for byte, with its wording checked) and the checks of the
+private manuscript sets kept outside this repository (build profiles in
+`tools/build_submission.py`): `check_manuscript_numbers` (every number traced to `outputs/`; the citation
 order of references, tables, figures and supplementary items; the journal's limits, structure,
 highlights and declarations), `check_docx_tie` (the submission files tied to their sources,
 Word's counts, the figures) and `mutate_manuscript` (each check shown to catch deliberate
-breaks). The submitted, frozen sets (`manuscript/`, Primary Care Diabetes; `manuscript/v2`,
-IJTLD) keep their number checks under their own profiles, and `check_frozen` shows that every
-submitted file is byte for byte what was sent. The manuscript checks are skipped until the
-private manuscript exists. The DMSCRR display items and supplement are written from `outputs/`
-by `exhibits/make_dmscrr.py`, and the set is built with
-`python -I tools/build_submission.py --manuscript-dir manuscript/v3 --profile dmscrr`. Each check was shown to fail on a deliberate break:
+breaks). Earlier sets keep their number checks under their own profiles, and `check_frozen`
+shows that every archived file is unchanged. The manuscript checks are skipped when the private
+manuscript is absent. Display items and supplements are written from `outputs/` by the
+`exhibits/` builders. Each check was shown to fail on a deliberate break:
 [`verification/MUTATIONS.md`](verification/MUTATIONS.md). Without `data_raw/`, the
 extraction parts are skipped and everything else runs on the committed extracts.
 
@@ -282,7 +316,7 @@ every row.
 
 ## Citation and licences
 
-Cite as in [`CITATION.cff`](CITATION.cff). Version 1.2.0 adds the build and checks of the current manuscript's display items and supplementary material (`exhibits/make_dmscrr.py`, `verification/dmscrr.py`); analysis and outputs are unchanged. Its supplementary material has its own numbering (Tables S1-S14, Figure S1); `docs/online_material/` keeps the numbering of the earlier version. Version 1.2.0 is archived on Zenodo: [10.5281/zenodo.24506047](https://doi.org/10.5281/zenodo.24506047). Version 1.1.1 (with the online material, numbered by first citation):
+Cite as in [`CITATION.cff`](CITATION.cff). Version 1.3.0 adds the screening-validity analysis described above. Version 1.2.0 adds the build and checks of the current manuscript's display items and supplementary material (`exhibits/make_dmscrr.py`, `verification/dmscrr.py`); analysis and outputs are unchanged. Its supplementary material has its own numbering (Tables S1-S14, Figure S1); `docs/online_material/` keeps the numbering of the earlier version. Version 1.2.0 is archived on Zenodo: [10.5281/zenodo.24506047](https://doi.org/10.5281/zenodo.24506047). Version 1.1.1 (with the online material, numbered by first citation):
 [10.5281/zenodo.24475585](https://doi.org/10.5281/zenodo.24475585); version 1.1.0: [10.5281/zenodo.24475024](https://doi.org/10.5281/zenodo.24475024); version 1.0.0:
 [10.5281/zenodo.24425259](https://doi.org/10.5281/zenodo.24425259) (all versions:
 [10.5281/zenodo.24425258](https://doi.org/10.5281/zenodo.24425258)). Author: Siddalingaiah H S
