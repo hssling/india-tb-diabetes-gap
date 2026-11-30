@@ -53,3 +53,8 @@ def test_leave_one_out():
     rows = [{"unit": u, "v": v} for u, v in (("A", 1), ("B", 2), ("C", 3))]
     r = robust.leave_one_out(lambda rs: sum(x["v"] for x in rs), rows)
     assert (r["min"], r["max"]) == (3, 5)
+
+
+def test_spec_p_scaled_by_main_holm_factor():
+    assert robust.scaled_p(0.032, p_raw_main=0.0045, p_holm_main=0.0135) == pytest.approx(0.096)
+    assert robust.scaled_p(0.5, p_raw_main=0.01, p_holm_main=0.03) == 1.0

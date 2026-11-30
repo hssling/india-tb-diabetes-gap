@@ -77,30 +77,34 @@ def diff_elasticity(dm_rows: list[dict], hiv_rows: list[dict], n_boot: int = 199
     b, _ = usable(hiv_rows)
     common = sorted({r["unit"] for r in a} & {r["unit"] for r in b})
 
-    def fit(units: list[str]) -> tuple[float, float, int]:
+    def fit(units: list[str]) -> tuple[float, float, int, bool]:
         st = []
         for k, u in enumerate(units):
             for cond, src in (("dm", a), ("hiv", b)):
-                st += [{**r, "c": cond, "cu": f"{cond}|{u}#{k}", "cy": f"{cond}|{r['year']}",
-                        "cl": f"{u}#{k}"} for r in src if r["unit"] == u]
+                st += [{**r, "c": cond, "cu": f"{cond}|{u}#{k}", "cl": f"{u}#{k}"}
+                       for r in src if r["unit"] == u]
+        st.sort(key=lambda r: (r["cl"], r["c"], r["year"]))
         lk = np.log([float(r["K"]) for r in st])
         is_dm = np.array([1.0 if r["c"] == "dm" else 0.0 for r in st])
-        res = fe.poisson_fe([r["D"] for r in st], lk * is_dm,
-                            [r["cu"] for r in st], [r["cy"] for r in st],
-                            covars=(lk * (1 - is_dm)).reshape(-1, 1))
-        # cluster by State (not by condition-unit)
+        # full-rank design, no intercept: the two slopes, every condition-unit effect, and year
+        # effects within each condition with that condition's first year as reference
+        cols = [lk * is_dm, lk * (1 - is_dm), fe.dummies([r["cu"] for r in st], drop_first=False)]
+        for cond in ("dm", "hiv"):
+            yrs = sorted({r["year"] for r in st if r["c"] == cond})[1:]
+            cols += [np.array([1.0 if (r["c"] == cond and r["year"] == y) else 0.0 for r in st])
+                     for y in yrs]
+        X = np.column_stack(cols)
+        fe.require_full_rank(X)
         import statsmodels.api as sm
-        X = fe.fe_design(lk * is_dm, [r["cu"] for r in st], [r["cy"] for r in st],
-                         (lk * (1 - is_dm)).reshape(-1, 1))
         codes = np.unique([r["cl"] for r in st], return_inverse=True)[1]
         m = sm.GLM(np.array([float(r["D"]) for r in st]), X, family=sm.families.Poisson()).fit(
             cov_type="cluster", cov_kwds={"groups": codes})
         v = m.cov_params()
-        diff = float(m.params[1] - m.params[2])
-        se = float(math.sqrt(v[1, 1] + v[2, 2] - 2 * v[1, 2]))
-        return diff, se, len(set(codes)) if res else 0
+        diff = float(m.params[0] - m.params[1])
+        se = float(math.sqrt(v[0, 0] + v[1, 1] - 2 * v[0, 1]))
+        return diff, se, len(set(codes)), True
 
-    diff, se, G = fit(common)
+    diff, se, G, full = fit(common)
     from scipy.stats import t as t_dist
     half = t_dist.ppf(0.975, G - 1) * se
     rng = np.random.default_rng(seed)
@@ -111,13 +115,12 @@ def diff_elasticity(dm_rows: list[dict], hiv_rows: list[dict], n_boot: int = 199
             boots.append(fit(pick)[0])
         except Exception:  # noqa: BLE001 - a resample with a degenerate design is skipped and counted
             continue
-    boots = np.array(boots)
-    if boots.size == 0:
-        boots = np.array([np.nan])
+    n_ok = len(boots)
+    boots = np.array(boots) if boots else np.array([np.nan])
     return {"diff": diff, "se": se, "df": G - 1, "ci95": [diff - half, diff + half],
             "p_one_sided": float(t_dist.cdf(diff / se, G - 1)),
             "boot_ci95": [float(np.percentile(boots, 2.5)), float(np.percentile(boots, 97.5))],
-            "n_boot_ok": int(boots.size), "n_boot": n_boot, "n_units": G}
+            "n_boot_ok": n_ok, "n_boot": n_boot, "n_units": G, "design_full_rank": full}
 
 
 def selection_bound(y, p_u, floor: float = 1.0) -> float | None:

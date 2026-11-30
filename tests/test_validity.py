@@ -88,3 +88,20 @@ def test_wild_cluster_p_detects_slope():
 def test_p1_tests_against_one():
     r = validity.p1(_panel(lambda u, k: 100 + 10 * u), n_boot=0)
     assert r["null"] == 1.0 and r["p_one_sided"] < 0.01
+
+
+def test_diff_se_invariant_to_row_order():
+    dm = _panel(lambda u, k: 100 + 10 * u, seed=2)
+    hiv = _panel(lambda u, k: round(0.02 * k), seed=3)
+    a = validity.diff_elasticity(dm, hiv, n_boot=0)
+    b = validity.diff_elasticity(dm[::-1], hiv[::-1], n_boot=0)
+    assert a["se"] == pytest.approx(b["se"], rel=1e-6)
+    assert a["design_full_rank"] is True
+
+
+def test_poisson_fe_refuses_rank_deficient_design():
+    rows = _panel(lambda u, k: round(0.1 * k))
+    lk = np.log([r["K"] for r in rows])
+    with pytest.raises(ValueError, match="rank"):
+        fe.poisson_fe([r["D"] for r in rows], lk, [r["unit"] for r in rows], [r["year"] for r in rows],
+                      covars=lk.reshape(-1, 1))

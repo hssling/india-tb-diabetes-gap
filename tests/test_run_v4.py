@@ -40,3 +40,21 @@ def test_every_unit_once_in_action_flags(two_runs):
 def test_holm_over_three(two_runs):
     res = json.loads((two_runs[0] / "results_v4.json").read_text(encoding="utf-8"))
     assert res["holm"]["tests"] == ["P1", "H", "P3"] and len(res["holm"]["p_holm"]) == 3
+
+
+def test_priority_steps_oriented_as_performance():
+    assert run_v4.performance("S1", 0.9) == 0.9          # achievement against target
+    assert run_v4.performance("S6", 0.036) == pytest.approx(0.964)  # HIV status not known -> known
+    assert run_v4.performance("S2", 0.2) == pytest.approx(0.8)
+    assert run_v4.performance("S5", 0.3) == pytest.approx(0.7)
+
+
+def test_p3_uses_one_denominator():
+    dm = run_v4.load_dm()
+    hiv = run_v4.hiv_rows()
+    from src.dmgap import external
+    dth = external.load_deaths()
+    rows = run_v4.p3_rows(dm, hiv, dth)
+    r = next(x for x in rows if x["unit"] == "Delhi" and x["cohort"] == 2018)
+    assert r["linked_share"] == pytest.approx(dm[("Delhi", 2018)]["initiated"] / r["notified"])
+    assert r["identified_share"] == pytest.approx(dm[("Delhi", 2018)]["diabetic"] / r["notified"])

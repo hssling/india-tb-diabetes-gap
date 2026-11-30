@@ -85,6 +85,7 @@ def poisson_fe(y, x, unit: list, year: list, offset=None, covars=None) -> dict:
     G - 1 df. Returns the coefficient on x."""
     y = np.asarray(y, float)
     X = fe_design(x, unit, year, covars)
+    require_full_rank(X)
     codes = np.unique(np.asarray(unit, dtype=object).astype(str), return_inverse=True)[1]
     fit = sm.GLM(y, X, family=sm.families.Poisson(), offset=None if offset is None else
                  np.asarray(offset, float)).fit(cov_type="cluster", cov_kwds={"groups": codes})
@@ -93,6 +94,13 @@ def poisson_fe(y, x, unit: list, year: list, offset=None, covars=None) -> dict:
     half = t_dist.ppf(0.975, G - 1) * se
     return {"beta": b, "se": se, "df": G - 1, "ci95": [b - half, b + half], "n_rows": len(y),
             "n_units": G, "pearson_phi": float(fit.pearson_chi2 / max(1, fit.df_resid))}
+
+
+def require_full_rank(X: np.ndarray) -> None:
+    """A rank-deficient design gives arbitrary sandwich variances; refuse it."""
+    r = np.linalg.matrix_rank(X)
+    if r < X.shape[1]:
+        raise ValueError(f"design not of full rank ({r} < {X.shape[1]} columns)")
 
 
 def p_one_sided(fit: dict, null: float, direction: str) -> float:

@@ -94,6 +94,18 @@ def _ratio(a, b):
     return None if a is None or not b else a / b
 
 
+# tbprio steps: S1 is achievement against target; S2-S6 are loss rates (not tested for rifampicin,
+# died, lost to follow-up, drug-resistant treatment not successful, HIV status not known).
+LOSS_STEPS = ("S2", "S3", "S4", "S5", "S6")
+
+
+def performance(step: str, rate: float | None) -> float | None:
+    """Orient a programme step so that higher is better."""
+    if rate is None:
+        return None
+    return 1.0 - rate if step in LOSS_STEPS else rate
+
+
 def p3_rows(dm, hiv, dth) -> list[dict]:
     hk = {(r["unit"], r["year"]): r["K"] for r in hiv}
     d = {(r["unit"], r["cohort"]): r for r in dth}
@@ -103,9 +115,9 @@ def p3_rows(dm, hiv, dth) -> list[dict]:
             m, x = dm[(u, c)], d[(u, c)]
             out.append({"unit": u, "cohort": c, "notified": x["notified"], "prog_died": x["prog_died"],
                         "prog_died_dr": x["prog_died_dr"],
-                        "linked_share": _ratio(m["initiated"], m["notified"]),
-                        "identified_share": _ratio(m["diabetic"], m["notified"]),
-                        "hiv_test_cov": _ratio(hk[(u, c)], m["notified"]),
+                        "linked_share": _ratio(m["initiated"], x["notified"]),
+                        "identified_share": _ratio(m["diabetic"], x["notified"]),
+                        "hiv_test_cov": _ratio(hk[(u, c)], x["notified"]),
                         "ltfu_rate": _ratio(x["ltfu"], x["notified"])})
     ok = [r for r in out if r["hiv_test_cov"] is not None and r["ltfu_rate"] is not None]
     pc = pca.fit(np.array([[r["hiv_test_cov"], r["ltfu_rate"]] for r in ok]), ["hiv_test_cov", "ltfu_rate"])
@@ -118,24 +130,33 @@ def p3_rows(dm, hiv, dth) -> list[dict]:
 
 # ---- analysis -----------------------------------------------------------------------------
 
-def _p1_spec(rows, years, model, log_n):
+def _p1_spec(rows, years, model, log_n, holm_scale, n_boot):
+    """One P1 specification. Labels follow the plan's rule: the p-value is scaled by the main
+    test's Holm factor; the OLS variant uses the restricted wild cluster bootstrap p."""
     use = [r for r in rows if r["year"] in years]
-    f = validity.p1(use, n_boot=0, with_log_n=log_n)
+    f = validity.p1(use, n_boot=n_boot if model == "ols" else 0, with_log_n=log_n, seed=SEED)
     if model == "poisson":
         b, (lo, hi), p = f["beta"], f["ci95"], f["p_one_sided"]
     else:
-        b, (lo, hi), p = f["ols_beta"], f["ols_ci95"], f["ols_p_one_sided"]
+        b, (lo, hi), p = f["ols_beta"], f["ols_ci95"], f["ols_wcr_p_one_sided"]
+    pa = holm_scale(p)
     return {"spec": f"years={'all' if len(years) == 5 else 'no2021'};model={model};logN={log_n}",
-            "beta": b, "lo": lo, "hi": hi, "p": p, "label": validity.label(p, lo, hi, 1.0, "less")}
+            "beta": b, "lo": lo, "hi": hi, "p": p, "p_holm_scaled": pa,
+            "label": validity.label(pa, lo, hi, 1.0, "less")}
 
 
-def _p3_spec(rows, cohorts, adjust_name):
+def _p3_spec(rows, cohorts, adjust_name, holm_scale):
     adj = {"dag": P3_ADJUST, "pc1": ["identified", "prog_quality_pc1"], "none": []}[adjust_name]
     f = deaths.p3([r for r in rows if r["cohort"] in cohorts], adj)
-    lab = (validity.label(f["p_one_sided"], f["ci95"][0], f["ci95"][1], 0.0, "less", plausible=PLAUSIBLE)
-           if f["estimable"] else "not estimable")
+    if not f["estimable"]:
+        return {"spec": f"cohorts={'all' if len(cohorts) == 3 else 'no2018'};adjust={adjust_name}",
+                "beta": f["beta"], "lo": f["ci95"][0], "hi": f["ci95"][1], "p": None, "p_holm_scaled": None,
+                "label": "not estimable", "underpowered": None}
+    pa = holm_scale(f["p_one_sided"])
     return {"spec": f"cohorts={'all' if len(cohorts) == 3 else 'no2018'};adjust={adjust_name}",
-            "beta": f["beta"], "lo": f["ci95"][0], "hi": f["ci95"][1], "p": f["p_one_sided"], "label": lab}
+            "beta": f["beta"], "lo": f["ci95"][0], "hi": f["ci95"][1], "p": f["p_one_sided"], "p_holm_scaled": pa,
+            "label": validity.label(pa, f["ci95"][0], f["ci95"][1], 0.0, "less", plausible=PLAUSIBLE),
+            "underpowered": bool(deaths.mde(f["se"], f["df"]) > abs(PLAUSIBLE))}
 
 
 def _clean(fit: dict) -> dict:
@@ -175,15 +196,17 @@ def analyse(n_boot: int, n_pairs: int, n_draws: int) -> tuple[dict, dict[str, li
         _clean(p1), _clean(p1h), dif, p3, nc
 
     # sensitivities
-    sens = {"P1_no2021": _p1_spec(dmr, (2018, 2019, 2022, 2023), "poisson", False),
-            "P1_logN": _p1_spec(dmr, YEARS, "poisson", True),
-            "P3_no2018": _p3_spec(p3r, (2021, 2022), "dag"),
-            "P3_pc1": _p3_spec(p3r, P3_COHORTS, "pc1"),
-            "P3_none": _p3_spec(p3r, P3_COHORTS, "none")}
-    res["sensitivity"] = sens
-    curve = [_p1_spec(dmr, yrs, m, ln) for yrs in (YEARS, (2018, 2019, 2022, 2023))
+    s1 = lambda p: robust.scaled_p(p, ps[0], holm[0])  # noqa: E731
+    s3 = lambda p: robust.scaled_p(p, ps[2], holm[2])  # noqa: E731
+    curve = [_p1_spec(dmr, yrs, m, ln, s1, n_boot) for yrs in (YEARS, (2018, 2019, 2022, 2023))
              for m in ("poisson", "ols") for ln in (False, True)]
-    curve3 = [_p3_spec(p3r, c, a) for c in (P3_COHORTS, (2021, 2022)) for a in ("dag", "pc1", "none")]
+    curve3 = [_p3_spec(p3r, c, a, s3) for c in (P3_COHORTS, (2021, 2022)) for a in ("dag", "pc1", "none")]
+    by = {r["spec"]: r for r in curve + curve3}
+    res["sensitivity"] = {"P1_no2021": by["years=no2021;model=poisson;logN=False"],
+                          "P1_logN": by["years=all;model=poisson;logN=True"],
+                          "P3_no2018": by["cohorts=no2018;adjust=dag"],
+                          "P3_pc1": by["cohorts=all;adjust=pc1"],
+                          "P3_none": by["cohorts=all;adjust=none"]}
     tables["spec_curve"] = [{"test": "P1", **r} for r in curve] + [{"test": "P3", **r} for r in curve3]
     res["spec_agreement"] = {"P1": robust.agreement(curve, p1["beta"], p1["label"], 1.0),
                              "P3": robust.agreement([r for r in curve3 if r["label"] != "not estimable"],
@@ -283,7 +306,7 @@ def analyse(n_boot: int, n_pairs: int, n_draws: int) -> tuple[dict, dict[str, li
     names = ["S1", "S2", "S5", "S6", "ltfu_2022", "C1", "y", "C3"]
     mat, units = [], []
     for r in o23:
-        v = [step.get((r["unit"], s)) for s in ("S1", "S2", "S5", "S6")] + [
+        v = [performance(s, step.get((r["unit"], s))) for s in ("S1", "S2", "S5", "S6")] + [
             _ratio(dth22[r["unit"]]["ltfu"], dth22[r["unit"]]["notified"]), r["C1"], r["y"], r["C3"]]
         if all(x is not None for x in v):
             mat.append(v)

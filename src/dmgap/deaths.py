@@ -41,12 +41,16 @@ def _fit(rows: list[dict], outcome: str, adjust: list[str]) -> dict:
     use, singles = fe.drop_singletons(use)
     x = np.array([10.0 * r["linked_share"] for r in use])
     cov = np.array([[float(r[c]) for c in cols] for r in use]) if cols else None
-    out = fe.poisson_fe([r[outcome] for r in use], x, [r["unit"] for r in use],
-                        [r["cohort"] for r in use], offset=np.log([float(r["notified"]) for r in use]),
-                        covars=cov)
-    X = fe.fe_design(x, [r["unit"] for r in use], [r["cohort"] for r in use], cov)
-    out["estimable"] = bool(np.linalg.matrix_rank(X) == X.shape[1] and math.isfinite(out["se"])
-                            and out["se"] < 10 * max(1.0, abs(out["beta"])))
+    try:
+        out = fe.poisson_fe([r[outcome] for r in use], x, [r["unit"] for r in use],
+                            [r["cohort"] for r in use], offset=np.log([float(r["notified"]) for r in use]),
+                            covars=cov)
+        out["estimable"] = bool(math.isfinite(out["se"]) and out["se"] < 10 * max(1.0, abs(out["beta"])))
+    except ValueError as e:  # rank-deficient design: reported as not estimable
+        nan = float("nan")
+        out = {"beta": nan, "se": nan, "df": len({r["unit"] for r in use}) - 1, "ci95": [nan, nan],
+               "n_rows": len(use), "n_units": len({r["unit"] for r in use}), "estimable": False,
+               "reason": str(e)}
     out["p_one_sided"] = fe.p_one_sided(out, 0.0, "less") if out["estimable"] else float("nan")
     out.update({"outcome": outcome, "adjust": adjust, "columns": cols,
                 "n_excluded_rows": len(rows) - len(use), "excluded_singleton_units": singles})
