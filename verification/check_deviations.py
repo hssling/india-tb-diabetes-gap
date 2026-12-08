@@ -22,6 +22,17 @@ data/extracted/*.csv (whose ``flag`` column carries references such as
    "deviation", or point to section 12 as a whole ("§12", "section 12", "plan 12" with no
    entry number) when it is a general pointer (no "post hoc" or "exploratory" label).
 
+The v4 analysis (docs/analysis_plan_v4.md) logs its corrections and post hoc analyses in
+DEVIATIONS_v4.md instead. Each paragraph under a "## " heading of that log is an entry and
+must carry a date ("8 December 2026" or "1 Dec 2026"); an undated one is a failure and
+covers nothing. A label not covered by rules 3-4 is also covered when:
+
+5. ("post hoc", "exploratory") the line names a file path, or sits in a file whose path,
+   that a dated entry names in backticks, and the entry's section (heading and text)
+   carries the label;
+6. ("deviation") the line names DEVIATIONS_v4.md, the dated log as a whole. Naming the
+   log never covers "post hoc" or "exploratory" by itself.
+
 Nothing is edited; a label without a covering entry is a failure.
 """
 import argparse
@@ -44,6 +55,48 @@ WHOLE = re.compile(r"(?:§\s?|section\s|plan[\s_])12(?![.\d])", re.I)
 LABELS = {"post hoc": re.compile(r"post[\s-]hoc", re.I),
           "exploratory": re.compile(r"exploratory", re.I),
           "deviation": re.compile(r"deviation", re.I)}
+LOG_V4 = "DEVIATIONS_v4.md"
+DATE_V4 = re.compile(r"\b\d{1,2} (?:Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)[a-z]* "
+                     r"\d{4}\b")
+# A file path in backticks: has a folder or an extension.
+PATH_V4 = re.compile(r"`([\w./-]*(?:/[\w.-]+|\.\w+))`")
+
+
+def entries_v4(log: str) -> tuple[list[tuple[set[str], str]], list[str]]:
+    """([(paths named by a dated entry, its section's text)], problems) for DEVIATIONS_v4.md.
+
+    An entry is a paragraph under a "## " heading; its section is the heading and every
+    paragraph under it."""
+    sections: list[list[str]] = []
+    for ln in log.splitlines():
+        if ln.startswith("## "):
+            sections.append([ln])
+        elif sections:
+            sections[-1].append(ln)
+    out: list[tuple[set[str], str]] = []
+    bad: list[str] = []
+    for sec in sections:
+        text = "\n".join(sec)
+        for para in re.split(r"\n\s*\n", "\n".join(sec[1:])):
+            if not para.strip():
+                continue
+            if not DATE_V4.search(para):
+                bad.append(f"{LOG_V4}: entry under {sec[0]!r} has no date "
+                           f"({para.strip()[:60]!r})")
+                continue
+            out.append((set(PATH_V4.findall(para)), text))
+    return out, bad
+
+
+def covered_v4(ln: str, rel: str, name: str, ent4: list[tuple[set[str], str]]) -> bool:
+    """Whether DEVIATIONS_v4.md covers label ``name`` on line ``ln`` of file ``rel``."""
+    if name == "deviation" and LOG_V4 in ln:
+        return True
+    for paths, section in ent4:
+        named = {p for p in paths if p == rel or p in ln}
+        if named and LABELS[name].search(section):
+            return True
+    return False
 
 
 def entries(plan: str) -> tuple[dict[str, str], list[str]]:
@@ -89,6 +142,10 @@ def problems(root: Path = ROOT) -> tuple[list[str], list[str]]:
     # The dated entries are append-only: once logged, an entry may never disappear.
     for n in sorted(REQUIRED_ENTRIES - set(ent), key=int):
         bad.append(f"plan 12.{n} is missing (dated entries are never removed)")
+    ent4: list[tuple[set[str], str]] = []
+    if (root / LOG_V4).exists():
+        ent4, bad4 = entries_v4((root / LOG_V4).read_text(encoding="utf-8"))
+        bad += bad4
     ok: list[str] = []
     for f in files(root):
         rel = f.relative_to(root).as_posix()
@@ -111,8 +168,10 @@ def problems(root: Path = ROOT) -> tuple[list[str], list[str]]:
                 if name == "deviation" and WHOLE.search(ln) and not (
                         {"post hoc", "exploratory"} & set(labels)):
                     continue
+                if covered_v4(ln, rel, name, ent4):
+                    continue
                 unlogged.append(f"line {k}: labelled {name!r} but names no dated plan 12 "
-                                f"entry that carries that label")
+                                f"entry (or {LOG_V4} entry) that carries that label")
             n_cov += 1
         if unlogged:
             bad += [f"{rel} {u}" for u in unlogged[:5]]
@@ -136,7 +195,10 @@ def main(argv: list[str] | None = None) -> int:
             print(f"FAIL: {b}")
         return 1
     ent, _ = entries((root / PLAN).read_text(encoding="utf-8"))
-    print(f"OK: {len(ent)} dated plan 12 entries; labelled or referring lines in {len(ok)} "
+    ent4 = (entries_v4((root / LOG_V4).read_text(encoding="utf-8"))[0]
+            if (root / LOG_V4).exists() else [])
+    print(f"OK: {len(ent)} dated plan 12 entries, {len(ent4)} dated {LOG_V4} entries; "
+          f"labelled or referring lines in {len(ok)} "
           f"file(s) are covered: {'; '.join(ok) or 'none'}")
     return 0
 

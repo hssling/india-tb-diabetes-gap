@@ -17,7 +17,7 @@ flags, rank reversal, attributable burden and projections.
 
 ## Post hoc analyses
 
-Added after the planned analysis and reported as exploratory (`src/posthoc_v4.py`, output
+Added on 1 December 2026, after the planned analysis, and reported as exploratory (`src/posthoc_v4.py`, output
 `outputs/v4/posthoc_v4.json`, tests in `tests/test_posthoc_v4.py`): the elasticity without 2018; the long
 difference from 2019 to 2023; the HIV elasticity for 2018, 2019 and 2021, when positives come from the same table
 type; yield by screening-coverage band; verify-screening flags with the pooled prevalence fixed at 0.10 to 0.25 and

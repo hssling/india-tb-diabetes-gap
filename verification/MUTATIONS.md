@@ -152,7 +152,7 @@ python -I verification/check_deviations.py
 ```
 
 ```
-FAIL: README.md line 278: labelled 'deviation' but names no dated plan 12 entry that carries that label
+FAIL: README.md line 278: labelled 'deviation' but names no dated plan 12 entry (or DEVIATIONS_v4.md entry) that carries that label
 exit 1
 ```
 
@@ -223,6 +223,12 @@ which runs in the pytest step of check_all:
   plan 12.2, a naming note; and two lines that pass),
   `test_unlogged_label_in_readme_and_data_flags_fail`, `test_undated_section12_entry_fails`,
   `test_post_hoc_line_covered_by_a_dated_post_hoc_entry_passes`;
+  for the v4 work, `test_v4_labels_need_a_dated_deviations_v4_entry` (post hoc naming a
+  script no `DEVIATIONS_v4.md` entry names; post hoc pointing only to the log as a whole;
+  deviation naming nothing; deviation naming an output no entry names; and four lines
+  that pass), `test_v4_output_file_named_in_an_entry_covers_its_own_label`,
+  `test_undated_deviations_v4_entry_fails_and_covers_nothing`,
+  `test_missing_deviations_v4_log_leaves_v4_labels_uncovered`;
 - check_rerun: `test_rerun_compares_every_file_byte_for_byte` (a changed, a missing and an
   extra output, a changed extracted file, and the SKIP without `data_raw/`, with the reruns
   replaced by stubs);

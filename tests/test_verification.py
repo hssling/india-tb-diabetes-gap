@@ -32,13 +32,14 @@ def committed_problems():
 
 @pytest.fixture
 def root(tmp_path):
-    """A copy of what the content checks read: outputs/, data/extracted/, the plan and the
-    README."""
+    """A copy of what the content checks read: outputs/, data/extracted/, the plan, the v4
+    deviations log and the README."""
     r = tmp_path / "repo"
     shutil.copytree(ROOT / "outputs", r / "outputs")
     shutil.copytree(ROOT / "data" / "extracted", r / "data" / "extracted")
     (r / "docs").mkdir()
     shutil.copy2(ROOT / "docs" / "analysis_plan.md", r / "docs" / "analysis_plan.md")
+    shutil.copy2(ROOT / "DEVIATIONS_v4.md", r / "DEVIATIONS_v4.md")
     shutil.copy2(ROOT / "README.md", r / "README.md")
     return r
 
@@ -297,6 +298,48 @@ def test_post_hoc_line_covered_by_a_dated_post_hoc_entry_passes(root):
     _append_line(root / "outputs" / "headline.csv", "H9,0.1,,,,,,,post hoc (plan §12.5)")
     bad, _ = check_deviations.problems(root)
     assert bad == []
+
+
+# The v4 analysis logs its corrections and post hoc analyses in DEVIATIONS_v4.md, not in
+# plan section 12. A label line about v4 work is covered by a dated paragraph of that log
+# which names the same script or output; naming the log alone covers only "deviation".
+@pytest.mark.parametrize("line, ok", [
+    ("A post hoc check (`src/posthoc_v5.py`).", True),            # 8 December 2026 entry
+    ("Exploratory: outputs/v4/posthoc_v4.json.", True),            # first post hoc entry
+    ("Corrections are listed in DEVIATIONS_v4.md.", True),         # deviation: the log
+    ("A post hoc check (`src/posthoc_v9.py`).", False),            # no entry names it
+    ("A post hoc check, see DEVIATIONS_v4.md.", False),            # the log as a whole
+    ("A post hoc check of tests/test_posthoc_v5.py.", True),       # entry names the test
+    ("A deviation from the v4 plan.", False),                      # names nothing
+    ("A deviation in outputs/v4/spec_curve.csv.", False),          # no entry names it
+])
+def test_v4_labels_need_a_dated_deviations_v4_entry(root, line, ok):
+    _append_line(root / "README.md", line)
+    bad, _ = check_deviations.problems(root)
+    assert (bad == []) is ok, bad
+
+
+def test_v4_output_file_named_in_an_entry_covers_its_own_label(root):
+    _append_line(root / "outputs" / "v4" / "posthoc_v5.json", '"note": "post hoc"')
+    _append_line(root / "outputs" / "v4" / "spec_curve.csv", "post hoc,,,")
+    bad, _ = check_deviations.problems(root)
+    assert bad and all(b.startswith("outputs/v4/spec_curve.csv") for b in bad), bad
+
+
+def test_undated_deviations_v4_entry_fails_and_covers_nothing(root):
+    log = root / "DEVIATIONS_v4.md"
+    text = log.read_text(encoding="utf-8")
+    assert "added on 8 December 2026 " in text
+    log.write_text(text.replace("added on 8 December 2026 ", "added "), encoding="utf-8")
+    bad, _ = check_deviations.problems(root)
+    assert any(b.startswith("DEVIATIONS_v4.md") and "no date" in b for b in bad), bad
+    assert any(b.startswith("outputs/v4/posthoc_v5.json line") for b in bad), bad
+
+
+def test_missing_deviations_v4_log_leaves_v4_labels_uncovered(root):
+    (root / "DEVIATIONS_v4.md").unlink()
+    bad, _ = check_deviations.problems(root)
+    assert any(b.startswith("outputs/v4/posthoc_v4.json line") for b in bad), bad
 
 
 # ---- check_rerun and check_all ----------------------------------------------------------

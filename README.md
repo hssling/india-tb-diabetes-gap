@@ -115,7 +115,8 @@ Each is a dated entry in §12 of the plan; all four were made on 21 November 202
 
 `verification/check_deviations.py` checks that every deviation label (plan §12) and
 every reference to a §12 entry in the outputs, this README and the extracted data names a
-dated entry.
+dated entry. Lines about the v4 work name instead a script or output listed in a dated
+entry of `DEVIATIONS_v4.md`.
 
 ## Headline results
 
