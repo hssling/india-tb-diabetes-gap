@@ -23,3 +23,11 @@ difference from 2019 to 2023; the HIV elasticity for 2018, 2019 and 2021, when p
 type; yield by screening-coverage band; verify-screening flags with the pooled prevalence fixed at 0.10 to 0.25 and
 the tipping value for each flagged State; the largest shift caused by partial pooling; a permutation reference for
 the rank comparison; and the death-model coefficient per percentage point. None changes a planned estimate or label.
+
+A second set, added on 8 December 2026 (`src/posthoc_v5.py`, output `outputs/v4/posthoc_v5.json`, tests in
+`tests/test_posthoc_v5.py`), uses only saved v4 outputs: a 2023 cascade of expected cases by State (notified people
+recovered as K / C1; expected cases among all notified and among those screened; recorded; started on treatment),
+the losses at testing, finding and starting treatment and the step with the largest loss, each at the median and
+both 95% limits of the expected share; and the share of the national scenario gains held by the top 5 and top 10
+States. None changes a planned estimate or label.
+

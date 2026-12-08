@@ -17,8 +17,8 @@ abstract: >-
   deaths with a negative control, an external yardstick with partial pooling, and policy
   outputs). Observational; no causal estimates.
 type: software
-version: "1.3.1"
-date-released: "2026-12-01"
+version: "1.4.0"
+date-released: "2026-12-08"
 doi: "10.5281/zenodo.24694806"
 authors:
   - family-names: "Siddalingaiah"
